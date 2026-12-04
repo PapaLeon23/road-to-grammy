@@ -238,7 +238,7 @@ header h1{font-size:clamp(26px,3vw,36px)}header .tag{font-size:13px;font-weight:
 .sd-mode-writing .sd-char182,.sd-mode-contract .sd-char182{top:18%;height:66%}
 .sd-mode-rest .sd-char182{top:24%;height:65%}
 @media(max-width:480px){.sd-scene182{height:230px}.sd-compact182{height:185px}.sd-char182{height:60%;width:40%;top:30%}.sd-compact182 .sd-char182{width:40%}.sd-label182{left:7px;bottom:7px;padding:5px 7px}}
-</style><style id="room185-css">.room185{height:auto!important;aspect-ratio:8/3;background:#44384e;overflow:hidden;margin:10px 0 15px}.room-art185{display:block;width:100%;height:100%;max-height:none!important}.room-caption185{position:absolute;bottom:9px;left:10px;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;background:#201d30cf;max-width:90%;color:#f4e9e8;z-index:3;font-size:11px;font-weight:650}.room-caption185 small{font-size:10px;color:#d2bdc8;font-weight:400}.roomcompact185{aspect-ratio:8/3}.compact-report98 .roomcompact185,.ceremony80 .roomcompact185{height:auto!important;max-height:none!important}@media(max-width:480px){.room185{aspect-ratio:8/3}.room-caption185{bottom:4px;left:5px;padding:3px 5px;font-size:10px}.room-caption185 small{font-size:9px}}</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.18.4 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
+</style><style id="room185-css">.room185{height:auto!important;aspect-ratio:8/3;background:#44384e;overflow:hidden;margin:10px 0 15px}.room-art185{display:block;width:100%;height:100%;max-height:none!important}.room-caption185{position:absolute;bottom:9px;left:10px;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;background:#201d30cf;max-width:90%;color:#f4e9e8;z-index:3;font-size:11px;font-weight:650}.room-caption185 small{font-size:10px;color:#d2bdc8;font-weight:400}.roomcompact185{aspect-ratio:8/3}.compact-report98 .roomcompact185,.ceremony80 .roomcompact185{height:auto!important;max-height:none!important}@media(max-width:480px){.room185{aspect-ratio:8/3}.room-caption185{bottom:4px;left:5px;padding:3px 5px;font-size:10px}.room-caption185 small{font-size:9px}}</style><style id="pixel190-css">.pixel-scene190{position:relative;overflow:hidden;border:1px solid #51465c;border-radius:12px;background:#30283d;aspect-ratio:8/3;margin:10px 0 15px;isolation:isolate}.pixel-canvas190{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}.pixel-scene190 .room-caption185{background:#252034e8;border:1px solid #a998a54d;bottom:6px;left:7px;padding:4px 7px;font-size:11px}.pixel-scene190 .room-caption185 small{font-size:10px}@media(max-width:480px){.pixel-scene190 .room-caption185{font-size:9px;bottom:3px;left:4px;padding:2px 4px}}</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.19 · PIXEL EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 const $=id=>document.getElementById(id), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)], fmt=n=>money56(n), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels=['보컬','댄스','비주얼','스타성','작곡','음악성','연기력','예능감','비즈니스','멘탈','체력'];const stateLabels=['명성','대중 호감도','팬덤 충성도','업계 평판','건강','스트레스'];
 const agencies=[{n:'ABOVE GROUND',min:0,fee:100,share:.8,g:1,global:0,pr:0},{n:'WAVE 뮤직',min:45,fee:1500,share:.65,g:2,global:5,pr:2},{n:'MS 엔터테인먼트',min:60,fee:7000,share:.5,g:3,global:12,pr:4},{n:'HYVE',min:76,fee:25000,share:.45,g:4,global:22,pr:6}];
@@ -1263,6 +1263,107 @@ function room185(c,mode,label,compact=false){
  return '<div class="sd-scene182 room185'+(compact?' roomcompact185':'')+'" role="img" aria-label="'+esc(label||m.label)+' · '+esc(c.name||'아티스트')+'"><svg class="room-art185" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+bg+actor+fg+'</svg><div class="room-caption185"><span>'+esc(label||m.label)+'</span><small>'+esc(c.name||'ARTIST')+'</small></div></div>';
 }
 sdScene182=room185;
+
+
+/* V1.19: native pixel sprites and discrete, shared animation frames.
+   No vector character, image crop or portrait overlay is used. */
+const pixelActions190={
+ idle:{seq:[0,0,1,1,0,0,2,0],ms:220},sing:{seq:[0,1,2,3,2,1,4,1],ms:130},stage:{seq:[0,1,2,3,4,3,2,1],ms:120},dance:{seq:[0,1,2,3,4,5,6,7],ms:115},acting:{seq:[0,1,2,3,2,1,4,0],ms:180},talk:{seq:[0,1,2,3,4,3,2,1],ms:155},writing:{seq:[0,1,2,3,4,5,2,1],ms:115},fitness:{seq:[0,1,2,3,4,3,2,1],ms:135},style:{seq:[0,1,2,3,2,1,4,0],ms:170},rest:{seq:[0,0,1,1,0,0,2,0],ms:300},audition:{seq:[0,1,2,3,2,1,4,0],ms:150},award:{seq:[0,1,2,3,4,3,2,1],ms:160},contract:{seq:[0,1,2,3,4,3,2,1],ms:150},ad:{seq:[0,1,2,3,4,3,2,1],ms:180}
+};
+const pixelLooks190={
+ male:[
+ ['#342b45','#51435f','#8a738d','#c0a3b8','#f7c9ad','#d89586','#5b3c4d','wave','#e9dcd4','#b49662'],
+ ['#26263e','#41435e','#777c98','#a9a4bc','#efbea5','#c88477','#40364e','part','#343047','#c3b4c8'],
+ ['#624237','#8c6050','#bb9075','#e0b4a0','#f7c5a7','#d9917e','#75463a','fluffy','#d8ad61','#f4e6d6'],
+ ['#987047','#c09a62','#e6c68d','#fff0c3','#f9cdb1','#d89182','#7a5144','blond','#7d3447','#e2bd79'],
+ ['#29253e','#433954','#75688c','#a49bc0','#eebda5','#c9887e','#59414e','cap','#9282b6','#dcd4e8']],
+ female:[
+ ['#442c3c','#624053','#96677c','#c398a6','#f9c9b1','#d88e84','#734653','ribbon','#e9bfd1','#fff0e7'],
+ ['#25243b','#3c3453','#61547c','#9d87ad','#f5c4ac','#ce8c83','#574169','straight','#393047','#c8a5cb'],
+ ['#a94e77','#d4789d','#f0a6c3','#ffdaea','#ffd2b8','#e59b95','#a35676','twins','#eca7c9','#fff0e7'],
+ ['#987147','#c69a64','#e6c489','#fff0c4','#f9cab0','#d98e7e','#95634e','longwave','#843d57','#e5b778'],
+ ['#30243e','#4d365e','#83659a','#b49ac4','#efbca6','#ce887c','#653d61','pony','#9880bc','#e7d9ed']]
+};
+function pixelSprite190(ctx,gender,index,mode,frame){
+ const p=pixelLooks190[gender==='female'?'female':'male'][index]||pixelLooks190.male[0],female=gender==='female', [hd,hm,hl,hh,sk,ss,iris,cut,base,trim]=p,ink='#352737';
+ const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
+ // Integer scanline rasterizer: all edges and colors are actual pixels, not anti-aliased paths.
+ const P=(pts,c)=>{let min=Math.ceil(Math.min(...pts.map(v=>v[1]))),max=Math.ceil(Math.max(...pts.map(v=>v[1])));for(let y=min;y<max;y++){let xs=[];for(let i=0;i<pts.length;i++){let a=pts[i],b=pts[(i+1)%pts.length];if((a[1]<=y+.5&&b[1]>y+.5)||(b[1]<=y+.5&&a[1]>y+.5))xs.push(a[0]+(y+.5-a[1])*(b[0]-a[0])/(b[1]-a[1]));}xs.sort((a,b)=>a-b);for(let i=0;i+1<xs.length;i+=2){let l=Math.ceil(xs[i]-.5),r=Math.ceil(xs[i+1]-.5);if(r>l)R(l,y,r-l,1,c);}}};
+ const poly=(pts,c)=>{for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]])P(pts.map(([x,y])=>[x+dx,y+dy]),ink);P(pts,c);};
+ const line=(x0,y0,x1,y1,c,w=1)=>{x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,e=dx+dy;while(true){R(x0-Math.floor(w/2),y0-Math.floor(w/2),w,w,c);if(x0===x1&&y0===y1)break;let e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}};
+ const bow=(x,y)=>{P([[x,y],[x-4,y-3],[x-5,y+2],[x-1,y+1],[x+4,y+3],[x+5,y-2]],'#fff0ed');R(x-1,y,2,2,'#d7a3bf');};
+ const seated=['rest','writing','contract'].includes(mode),sport=['dance','fitness'].includes(mode),formal=['award','contract'].includes(mode),sings=['sing','stage','audition'].includes(mode),move=mode==='dance'?[-3,-1,2,4,2,0,-2,-4][frame%8]:0,bob=mode==='dance'?[0,-2,-4,-1,0,-2,-4,-1][frame%8]:frame===1||frame===3?-1:0;
+ ctx.save();ctx.translate(move,bob);const cloth=formal?(female?'#874860':'#3e3853'):sport?(female?'#9b83bb':'#516780'):mode==='rest'?'#b7a0b8':base,light=formal?'#e3bf7f':trim,pant=sport?'#454962':female?'#68536c':'#4b4154',shoe='#eee0d9';
+ // Legs, articulated arms and clothes, shared motion pose coordinates.
+ let legs=seated?[[[17,39],[12,44],[12,52]],[[23,39],[28,44],[28,52]]]:mode==='dance'?[
+ [[[17,40],[12,47],[9,54]],[[23,40],[27,47],[30,53]]],
+ [[[17,40],[16,47],[14,53]],[[23,40],[27,43],[31,46]]],
+ [[[17,40],[14,43],[10,47]],[[23,40],[25,48],[26,54]]],
+ [[[17,40],[15,47],[14,54]],[[23,40],[27,47],[30,54]]]
+ ][frame%4]:[[[17,40],[16,47],[15,54]],[[23,40],[24,47],[25,54]]];
+ const limb=(pts,color,edge=ink,w=5)=>{for(let i=0;i<pts.length-1;i++)line(...pts[i],...pts[i+1],edge,w+2);for(let i=0;i<pts.length-1;i++)line(...pts[i],...pts[i+1],color,w);};
+ for(const l of legs){limb(l,female&&!sport&&!formal?sk:pant,ink,5);let [x,y]=l[2];R(x-3,y-2,7,4,ink);R(x-3,y-2,6,2,shoe);R(x-2,y+1,5,1,light);}
+ const long=['ribbon','straight','longwave','pony','twins'].includes(cut);
+ if(long){let hairBack=cut==='twins'?[[8,7],[3,11],[3,26],[6,33],[10,30],[11,17],[29,17],[30,30],[34,33],[37,25],[37,11],[31,7]]:cut==='pony'?[[12,5],[30,3],[36,7],[38,17],[34,28],[37,36],[30,33],[26,20],[10,21]]:[[9,7],[5,12],[5,28],[3,37],[10,40],[14,34],[26,34],[31,40],[37,37],[34,27],[35,13],[30,7]];poly(hairBack,hd);line(7,17,7,31,hm,2);line(33,16,33,34,hm,2);R(6,23,2,3,hl);R(32,24,2,3,hl);}
+ let arms=[[[13,30],[10,36],[9,42]],[[27,30],[30,36],[31,42]]];
+ if(sings)arms=[[[13,30],[9,35],[6+frame%3,32-frame%3]],[[27,30],[29,34],[25,25]]];
+ if(mode==='dance')arms=[[[13,30],[7,28+(frame%3)*3],[4,22+frame%4*4]],[[27,30],[33,26+(frame%3)*3],[37,21+(frame+2)%4*4]]];
+ if(mode==='talk'||mode==='acting'||mode==='ad')arms=[[[13,30],[9,35],[8,mode==='acting'?32:39-frame%4]],[[27,30],[31,33],[35,28+frame%4*2]]];
+ if(mode==='fitness')arms=[[[13,30],[9,37],[8,40-Math.min(frame,8-frame)*4]],[[27,30],[31,37],[32,40-Math.min(frame,8-frame)*4]]];
+ if(mode==='style')arms=[[[13,30],[10,36],[9,39]],[[27,30],[31,26],[31,18+frame%3]]];
+ if(seated)arms=[[[13,30],[10,36],[15+(frame%2),40]],[[27,30],[30,36],[25-(frame%2),40]]];
+ if(mode==='award')arms=[[[13,30],[9,33],[6,29+frame%3]],[[27,30],[31,25],[32,17-frame%3]]];
+ const arm=(pts)=>{limb(pts.slice(0,2),cloth,ink,5);limb(pts.slice(1),cloth,ink,4);const [x,y]=pts[2];R(x-2,y-2,5,5,ink);R(x-1,y-2,3,3,sk);R(x-1,y+1,3,1,ss);};
+ arm(arms[0]);poly([[15,27],[25,27],[28,32],[26,40],[14,40],[12,32]],cloth);R(17,26,6,4,ss);R(18,26,4,3,sk);P([[16,29],[20,32],[24,29],[22,38],[18,38]],'#f1e4df');line(14,31,18,36,light);line(26,31,22,36,light);R(15,39,10,2,pant);R(19,39,2,1,light);
+ if(female&&!sport&&mode!=='rest'){poly([[15,37],[25,37],[29,44],[11,44]],cloth);R(13,43,14,1,light);line(16,39,15,42,light);line(24,39,25,42,light);}else{R(14,38,12,2,light);}
+ if(cut==='cap'&&!formal){R(15,28,10,2,'#343049');R(13,29,4,5,'#343049');R(23,29,4,5,'#343049');R(14,30,2,3,hl);R(24,30,2,3,hl);}
+ if(cut==='fluffy'&&!formal){R(14,29,12,2,'#f2e8df');R(17,31,1,5,'#eee4de');R(23,31,1,5,'#eee4de');}
+ if(formal||cut==='part'){R(17,29,6,1,light);R(19,30,2,2,light);}
+ arm(arms[1]);
+ // Entire head is newly drawn as pixel art, with individualized fringe, face and jewelry.
+ poly([[11,7],[16,4],[25,4],[30,7],[33,12],[33,20],[30,25],[25,29],[16,29],[11,25],[8,20],[8,12]],sk);
+ P([[10,16],[12,19],[12,23],[17,27],[25,27],[29,24],[31,19],[32,14],[33,20],[30,25],[25,29],[16,29],[11,25],[8,20],[8,16]],ss);
+ P([[12,11],[17,7],[25,7],[29,11],[29,15],[15,15],[12,18]],'#ffe1c4');
+ R(8,17,2,4,sk);R(31,17,2,4,sk);R(11,22,4,2,'#eaa097');R(26,22,4,2,'#eaa097');R(19,21,2,2,'#dc9c8b');R(20,21,1,1,'#ffe1c4');
+ const hairTop={wave:[[7,16],[5,10],[8,6],[12,3],[17,2],[20,3],[24,1],[30,3],[34,7],[35,12],[32,17],[29,10],[24,8],[25,13],[21,14],[19,8],[16,12],[11,15],[10,11]],part:[[7,16],[6,9],[11,4],[17,2],[21,4],[25,2],[31,4],[35,9],[34,16],[30,11],[25,7],[22,12],[20,14],[20,7],[15,9],[10,15]],fluffy:[[7,16],[5,11],[7,7],[6,5],[11,5],[12,2],[17,4],[20,1],[24,3],[28,2],[30,5],[34,5],[35,10],[34,16],[30,11],[27,14],[24,9],[20,15],[17,10],[13,14],[11,11]],blond:[[7,16],[5,10],[8,5],[14,2],[20,3],[24,1],[31,4],[35,9],[34,16],[30,12],[28,8],[24,6],[23,12],[20,14],[20,7],[16,8],[11,15]],cap:[[7,17],[6,10],[11,5],[30,5],[35,10],[34,17],[30,11],[26,15],[22,10],[18,14],[14,10],[10,16]],ribbon:[[7,17],[5,10],[10,4],[17,2],[21,3],[25,2],[31,4],[35,10],[34,17],[30,12],[25,10],[20,6],[18,9],[14,12],[10,15]],straight:[[7,17],[6,10],[10,5],[16,2],[21,3],[26,2],[32,5],[35,10],[34,17],[30,11],[25,9],[20,6],[16,10],[11,13]],twins:[[7,16],[5,10],[8,5],[14,3],[21,2],[28,3],[34,7],[36,11],[33,16],[30,11],[27,14],[24,9],[20,14],[17,9],[13,14],[10,11]],longwave:[[7,17],[5,10],[10,4],[16,2],[21,3],[25,1],[32,4],[36,10],[34,17],[30,13],[27,9],[22,6],[18,10],[13,13],[10,16]],pony:[[7,16],[6,10],[10,4],[16,2],[21,3],[26,1],[32,5],[35,10],[34,17],[30,11],[25,9],[22,6],[17,10],[11,15]]};
+ poly(hairTop[cut],hm);P([[8,10],[10,6],[15,4],[19,4],[16,6],[12,7],[10,11]],hl);P([[23,4],[28,4],[32,7],[33,10],[30,8],[27,6]],hl);R(13,5,3,1,hh);R(27,5,2,1,hh);R(8,11,1,3,hl);R(32,11,1,2,hl);R(15,8,2,1,hl);R(25,8,2,1,hl);
+ if(['ribbon','straight','longwave'].includes(cut)){P([[7,12],[10,15],[9,24],[11,33],[8,37],[5,33],[6,24]],hm);P([[33,12],[35,17],[34,26],[36,34],[32,38],[29,34],[31,23]],hm);line(7,17,7,29,hl);line(33,18,33,30,hl);R(6,30,1,3,hh);R(33,31,1,3,hh);}
+ if(cut==='twins'){poly([[5,5],[2,6],[1,11],[4,14],[9,12],[10,7]],hm);poly([[31,5],[36,4],[39,8],[38,13],[33,14],[30,10]],hm);R(3,7,3,2,hl);R(35,6,2,2,hl);bow(6,8);bow(34,8);}
+ if(cut==='ribbon'){bow(7,11);bow(34,10);R(27,12,5,1,'#f6e6ee');R(28,14,5,1,'#f6e6ee');R(31,23,1,2,'#fff3e4');R(31,25,2,2,'#d6bcad');}
+ if(cut==='cap'){poly([[5,9],[6,4],[12,1],[23,0],[31,2],[35,7],[34,10],[24,7],[10,8]],'#49405e');P([[9,4],[15,2],[23,2],[28,3],[20,4],[12,6]],'#807198');P([[15,8],[29,7],[37,10],[35,12],[25,10],[15,10]],'#29243e');R(24,8,7,1,'#c9b8c9');}
+ const closed=mode==='rest'||frame===7||(mode==='idle'&&frame===2);let ey=17;
+ for(const s of [-1,1]){let x=s===-1?13:23;R(x,15,5,1,hd);if(closed){R(x,ey+1,1,1,ink);R(x+1,ey,4,1,ink);R(x+5,ey+1,1,1,ink);}else{R(x,ey,6,3,'#fff2e6');R(x+1,ey,4,4,iris);R(x+2,ey,2,3,ink);R(x+1,ey,1,1,'#fff8e9');R(x+4,ey+2,1,1,'#e7b7b4');R(x,ey-1,6,1,ink);if(female){R(x+(s===-1?-1:6),ey-1,1,2,ink);}}}
+ if((sings||mode==='talk'||mode==='acting'||mode==='award')&&frame%3!==0){R(18,24,4,2,'#9d4d5e');R(19,25,2,1,'#eaa0a0');}else if(cut==='fluffy'||cut==='twins'){R(17,23,6,1,'#a95e65');R(18,24,4,2,'#a95e65');R(18,24,4,1,'#fff4e9');}else{R(18,24,4,1,'#ad6566');R(19,25,2,1,'#ad6566');}
+ if(['part','wave','blond','ribbon','straight','longwave','pony'].includes(cut)){let x=female?31:9;R(x,22,1,2,'#f5ddad');if(female&&cut!=='ribbon'){R(x-1,24,3,1,'#e6c485');R(x-1,25,1,2,'#e6c485');R(x+1,25,1,2,'#e6c485');R(x,27,1,1,'#e6c485');}}
+ // Props are drawn after the head so a held microphone stays in front.
+ let [rx,ry]=arms[1][2], [lx,ly]=arms[0][2];
+ if(sings){R(rx-1,ry-5,2,9,'#afa9b6');R(rx-2,ry-8,4,4,'#393445');R(rx-1,ry-7,2,1,'#9c92a8');}
+ if(mode==='award'){R(rx-1,ry-7,3,8,'#c8a34f');R(rx-4,ry-11,9,3,'#f3d48b');R(rx-3,ry-8,7,3,'#d9b768');R(rx-3,ry+1,7,2,'#e3bf72');}
+ if(mode==='fitness')for(const [x,y] of [arms[0][2],arms[1][2]]){R(x-5,y-1,10,2,'#b9b3c7');R(x-6,y-3,3,6,'#37364b');R(x+3,y-3,3,6,'#37364b');}
+ if(mode==='acting'){R(lx-4,ly-5,9,10,'#f1e0ce');R(lx-3,ly-3,7,1,'#b5a094');R(lx-3,ly-1,6,1,'#b5a094');}
+ if(mode==='style'){R(rx-2,ry-4,5,6,'#c6a5c1');R(rx-1,ry-3,3,4,'#e9d1dd');R(rx,ry+2,1,5,'#b794b0');}
+ ctx.restore();
+}
+const pixelCache190=new Map();
+function pixelImage190(markup){return new Promise((ok,fail)=>{let img=new Image();img.onload=()=>ok(img);img.onerror=fail;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);});}
+function pixelScene190(c,mode,label,compact=false){
+ if(!c)return '';let m=sdMotion182[mode]||sdMotion182.idle,original=room185(c,mode,label,compact),svg=original.match(/<svg class="room-art185"[\s\S]*<\/svg><div class="room-caption185">/)?.[0];if(!svg)return original;
+ svg=svg.slice(0,svg.lastIndexOf('<div class="room-caption185">'));let at=svg.indexOf('<svg x="'),end=svg.indexOf('</svg>',at);if(at<0||end<0)return original;
+ let prefix=svg.slice(0,at),fg=svg.slice(end+6,svg.lastIndexOf('</svg>')),bg=prefix+'</svg>',fgsvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="320" height="120">'+fg+'</svg>';
+ bg=bg.replace('viewBox="0 0 640 240"','width="320" height="120" viewBox="0 0 640 240"');
+ const key=mode+'-'+(++sdSerial182);pixelCache190.set(key,{bg,fg:fgsvg,gender:c.gender107==='female'?'female':'male',index:Math.abs(Number(c.avatarSeed)||0)%5,mode});
+ return '<div class="pixel-scene190" role="img" aria-label="'+esc(label||m.label)+' · '+esc(c.name||'아티스트')+'"><canvas width="320" height="120" class="pixel-canvas190" data-pixel-key="'+key+'"></canvas><div class="room-caption185"><span>'+esc(label||m.label)+'</span><small>'+esc(c.name||'ARTIST')+'</small></div></div>';
+}
+function pixelMount190(){
+ document.querySelectorAll('canvas[data-pixel-key]').forEach(canvas=>{if(canvas.dataset.ready)return;canvas.dataset.ready='1';const d=pixelCache190.get(canvas.dataset.pixelKey);if(!d)return;pixelCache190.delete(canvas.dataset.pixelKey);
+ const ctx=canvas.getContext('2d');if(!ctx)return;ctx.imageSmoothingEnabled=false;
+ const a=pixelActions190[d.mode]||pixelActions190.idle,rest=d.mode==='rest',desk=['writing','contract'].includes(d.mode),sprite=document.createElement('canvas');sprite.width=48;sprite.height=60;const sc=sprite.getContext('2d');sc.imageSmoothingEnabled=false;
+ Promise.all([pixelImage190(d.bg),pixelImage190(d.fg)]).then(([bg,fg])=>{let last=-1,start=performance.now(),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;function tick(t){if(!canvas.isConnected)return;let f=quiet?0:a.seq[Math.floor((t-start)/a.ms)%a.seq.length];if(f!==last){last=f;ctx.clearRect(0,0,320,120);ctx.drawImage(bg,0,0,320,120);sc.clearRect(0,0,48,60);sc.save();sc.translate(4,1);pixelSprite190(sc,d.gender,d.index,d.mode,f);sc.restore();let x=rest?136:desk?126:136,y=rest?34:desk?27:48;ctx.drawImage(sprite,x,y);ctx.drawImage(fg,0,0,320,120);}if(!quiet)requestAnimationFrame(tick);}requestAnimationFrame(tick);}).catch(e=>{console.error('Pixel scene rendering failed',e);ctx.fillStyle='#322b42';ctx.fillRect(0,0,320,120);sc.save();sc.translate(4,1);pixelSprite190(sc,d.gender,d.index,d.mode,0);sc.restore();ctx.drawImage(sprite,136,38);});
+ });
+}
+sdScene182=pixelScene190;
+const pixelObserver190=new MutationObserver(pixelMount190);
+pixelObserver190.observe(document.getElementById('app'),{childList:true,subtree:true});
 
 cloudBoot78();
 </script></body></html>
