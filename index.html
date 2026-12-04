@@ -494,7 +494,7 @@ function positive49(v,e){return v>0?Math.floor(v*e):v;}
 function hospital48(){return critical49();}
 function rest48(){return tvProjectActive()?groupFocus46()===7:G.debut?G.focus===7:lifeMode38()==='balance';}
 function healthNotice48(){if(!G||G.end||G.age>=limit70()||hospital48())return '';let risk=risk48(),early=G.st[4]<=30||G.st[5]>=80;if(!risk&&!early)return '';let action=tvProjectActive()?'G.groupRest48=period()':G.debut?'G.focus=7':"G.life38='balance'";return `<div class="health-alert53 ${risk?'urgent53':''}" role="alert"><div class="health-alert-head53"><b>${risk?'⚠ 휴식 권고 · 컨디션 위험':'⚠ 컨디션 주의 · 휴식 고려'}</b><span>건강 ${G.st[4]} / 100 · 스트레스 ${G.st[5]} / 100</span></div><p>${risk?'현재 컨디션이 매우 좋지 않습니다. 충분한 휴식을 권장합니다.':'건강 또는 스트레스 수치가 악화되고 있습니다. 다음 활동 전 컨디션을 확인하세요.'}${efficiency49()<1?` 현재 추가 활동 효율 ${Math.round(efficiency49()*100)}%.`:''}</p>${rest48()?'<b>이번 분기 휴식 선택 완료</b>':`<button onclick="${action};tab='home';save();render()">${tvProjectActive()?'소속사에 휴식 요청':G.debut?'휴식 & 재충전 선택':'연습 & 휴식 밸런스 선택'} →</button>`}</div>`;}
-const originalRender48=render;render=function(){originalRender48();if(!G||G.end||G.age>=limit70()||!hospital48()||document.querySelector('.event-overlay'))return;let d=document.createElement('div');d.className='event-overlay';d.innerHTML=`<section class="panel event-dialog" role="dialog" aria-modal="true"><div class="tag">MEDICAL HIATUS · ${G.age}세 ${quarterLabel111(G.half)}</div><h2>입원 및 치료</h2><p>컨디션이 심각하게 악화되어 이번 분기는 모든 활동을 중단하고 입원 및 치료에 전념합니다.</p><div class="notice minus">능력치·명성·팬덤 감소 · 활동 수익 없음 · 생활비 및 계약기간은 정상 경과</div><button class="primary full" onclick="season()">3개월 치료 진행하기 →</button></section>`;$('app').appendChild(d);};
+function renderMedical130(){if(!G||G.end||G.age>=limit70()||!hospital48()||document.querySelector('.event-overlay'))return;let d=document.createElement('div');d.className='event-overlay';d.innerHTML=`<section class="panel event-dialog" role="dialog" aria-modal="true"><div class="tag">MEDICAL HIATUS · ${G.age}세 ${quarterLabel111(G.half)}</div><h2>입원 및 치료</h2><p>컨디션이 심각하게 악화되어 이번 분기는 모든 활동을 중단하고 입원 및 치료에 전념합니다.</p><div class="notice minus">능력치·명성·팬덤 감소 · 활동 수익 없음 · 생활비 및 계약기간은 정상 경과</div><button class="primary full" onclick="advanceMedical130()">3개월 치료 진행하기 →</button></section>`;$('app').appendChild(d);};
 
 const cats51={album:'신규 음반·음원',concert:'공연',broadcast:'방송·드라마',ad:'광고·브랜드',catalog:'기존 음반·스트리밍',royalty:'저작권',fan:'팬덤·굿즈',other:'기타 활동',work:'아르바이트·용돈'};
 function add51(rows,cat,gross,net){if(gross||net)rows.push({cat,gross:Math.round(gross),net:Math.round(net)});}
@@ -893,5 +893,16 @@ function tvVisual126(s,i){return tvTerms[i].slots?Math.max(s[2],s[3]*.94):0;}
 function tvJudge126(t,mode){let i=t.i,r=t.round,s=G.s,b=tvTerms[i],ability=tvAbility126(s,i),entry=tvAbility126(t.entrySkills126||s,i),visual=tvVisual126(s,i),threshold=[37,46,54,62,70][r]+(i===4?5:0),total=cuts[r],cut=tvCut(i,r),core=i===0||i===4?Math.min(s[0],s[1]):ability,ordinary=ability*.85+entry*.15,exception=!!b.slots&&visual>=92&&s[3]>=65&&ability>=35,technical=ordinary>=threshold-5&&core>=threshold-18,controversy=exception&&!technical,performance=ordinary+rnd(-9,9)+(mode===1?2:mode===2?rnd(-7,8):0)-(G.st[4]<40?6:0)-(G.st[5]>80?6:0),audience=exception?Math.max(0,visual-80)*1.25+s[3]*.05+Math.min(4,Math.log10(1+G.fans)*.6)+(G.term&&agencies[G.agency]?.tier>=2?2:0):0,score=performance+audience,opponents=Array.from({length:total-1},()=>threshold+rnd(-15,15)+rnd(-7,7)),rank=1+opponents.filter(v=>v>score).length;
 if(!technical&&!exception)rank=Math.max(rank,cut+1);if(controversy&&Math.random()<(r>=3?.55:.25))rank=Math.max(rank,cut+1);rank=Math.min(total,rank);return {total,rank,pass:rank<=cut,controversy:controversy&&rank<=cut,ability,threshold};}
 function tvCommentary127(t,z){let a=G.term?agencies[G.agency]:null,ability=Math.round(z.ability),gap=Math.round(z.threshold-z.ability),reasons=['압도적인 비주얼과 스타성','시청자 투표와 팬들의 지지'];if(a?.tier>=2)reasons.push('대형 소속사의 인지도와 홍보 지원');return '실기 평가 '+ability+'점 · 이번 경연의 실력 기준 '+z.threshold+'점. '+(gap>=15?'보컬·댄스 실력이 선발 수준에 크게 못 미친다는 평가에도 불구하고, ':'실기 평가에서 아쉬움이 있었으나, ')+reasons.join(', ')+'에 힘입어 최종 선발되었습니다. 팬덤은 확대되었지만 실력 대비 높은 순위에 대한 논란으로 대중 호감도 상승이 제한되었습니다.';}
+function advanceMedical130(){
+ if(!G||G.end||!hospital48())return;
+ // Resolve visible decisions before treatment; never silently discard completed results.
+ if(shortBlocked29()||G.shortQueue?.length||G.scheduleEvent111||G.storyPending114||G.contractNotice124||G.followOffer115){render();return;}
+ let p=period();shortInit29();G.shortChoices=[];G.shortQueue=[];G.pendingActivity=null;
+ G.focus=7;G.prep113=null;G.follow115=null;
+ seasonCore();
+ if(G&&period()===p){let d=document.querySelector('.event-overlay .event-dialog');if(d&&!d.querySelector('.medical-error130')){let n=document.createElement('p');n.className='notice medical-error130';n.textContent='치료 일정을 진행하지 못했습니다. 저장된 진행 상태를 유지했습니다. 다른 미확인 결과가 있는지 확인해 주세요.';d.appendChild(n);}}
+}
+const renderBeforeMedical130=render;
+render=function(){renderBeforeMedical130();renderMedical130();};
 cloudBoot78();
 </script></body></html>
