@@ -72,6 +72,47 @@ header h1{font-size:clamp(26px,3vw,36px)}header .tag{font-size:13px;font-weight:
 .exam31>p.muted{font-size:13px;line-height:1.5;margin:12px 0 2px}
 @media(max-width:480px){.exam31 .contract-offer119{padding:12px}.exam31 .contract-offer119 .metrics{gap:8px}.exam31 .contract-offer119 .metrics>div{min-height:70px;padding:8px 4px}.exam31 .contract-offer119 .metrics b{font-size:18px}.exam31 .contract-offer119 .metrics small{font-size:12px}}
 .exam31 .contract-offer119{background:transparent;border:0;border-top:1px solid #3b4054;border-bottom:1px solid #3b4054;border-radius:0;padding:16px 4px}.exam31 .contract-offer119 .metrics>div{background:transparent;border:0;border-radius:0;cursor:default;min-height:62px;padding:6px 8px}.exam31 .contract-offer119 .metrics>div:nth-child(odd){border-right:1px solid #3b4054}.exam31 .contract-offer119 .metrics{gap:8px 0}.exam31 .contract-offer119 .metrics>div:nth-child(4) b{color:#f1f2f7}
+
+/* Readability pass: use available space without making information look interactive. */
+.exam31 .contract-offer119 .metrics{gap:0;padding:0;background:transparent;border-radius:0}
+.exam31 .contract-offer119 .metrics>div{min-height:70px;padding:10px 8px}
+.exam31 .contract-offer119 .metrics>div:nth-child(odd){border-right:1px solid #414554}
+.exam31 .contract-offer119 .metrics>div:nth-child(-n+2){border-bottom:1px solid #414554}
+.exam31 .contract-offer119 .metrics small{font-size:14px}
+.exam31 .contract-offer119 .metrics b{font-size:20px}
+.metrics,.shop-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.metrics>div,.shop-metrics>div,.annual-metrics>div{min-width:0}
+.metrics small,.shop-metrics small,.annual-metrics small{font-size:14px;line-height:1.4;white-space:normal}
+.metrics b,.annual-metrics b{font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.shop-metrics b{font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+.shop-card h4{font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.shop-card .meta,.shop-card .effect,.tv-reason,.asset-effect100{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.special-band,.cap>div:first-child{font-size:13px;line-height:1.4}
+.event-dialog p,.event-dialog .item{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.event-dialog button.full,.event-dialog button.primary{font-size:15px;min-height:44px;white-space:normal}
+.event-dialog .tag{font-size:13px}
+.season56 .plan-group34{font-size:14px}
+.season56 .plan-card34 b{font-size:14px;line-height:1.4}
+.season56 .plan-card34 .duration118{font-size:12px;line-height:1.3}
+.hero .avatar-layout small,.hero .stat small,.profile56 small,.hero .stat .asset-life93{font-size:14px;line-height:1.4}
+.hero .ovr56 small,.create82 .pane-head82 .create-ovr81 small{font-size:12px}
+.hero .stat b{overflow-wrap:anywhere}
+.fan-kpi91 small,.fan-platform91 small,.trophy-card102 small{font-size:14px;line-height:1.45}
+.report-fold98 summary small,.report-toggle99>span:first-child small{font-size:13px;line-height:1.45}
+.report-fold98 summary b,.report-line98 b,.report-toggle99 b{font-size:17px;line-height:1.4}
+.asset-option100,.style-help82,.skill-help82,.create82 .style-card79 small{font-size:13px;line-height:1.5}
+.create82 .create-summary81 p{font-size:14px}
+@media(min-width:1001px){.metrics b,.annual-metrics b{font-size:19px}.season56 .plan-card34 b{font-size:14px}}
+@media(max-width:480px){
+.metrics small,.shop-metrics small,.annual-metrics small,.exam31 .contract-offer119 .metrics small{font-size:13px}
+.metrics b,.annual-metrics b,.shop-metrics b,.exam31 .contract-offer119 .metrics b{font-size:17px}
+.shop-card h4{font-size:16px}
+.hero .avatar-layout small,.hero .stat small,.profile56 small,.hero .stat .asset-life93{font-size:12px}
+.fan-kpi91 small,.fan-platform91 small,.trophy-card102 small{font-size:13px}
+.season56 .plan-card34 b{font-size:13px}
+.report-fold98 summary b,.report-line98 b,.report-toggle99 b{font-size:15px}
+.event-dialog p,.event-dialog .item{font-size:14px}
+}
 </style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.12 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 const $=id=>document.getElementById(id), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)], fmt=n=>money56(n), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels=['보컬','댄스','비주얼','스타성','작곡','음악성','연기력','예능감','비즈니스','멘탈','체력'];const stateLabels=['명성','대중 호감도','팬덤 충성도','업계 평판','건강','스트레스'];
