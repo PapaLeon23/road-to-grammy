@@ -216,7 +216,18 @@ header h1{font-size:clamp(26px,3vw,36px)}header .tag{font-size:13px;font-weight:
 .rig-rest{animation:rig-breathe181 4s ease-in-out infinite}
 @keyframes rig-breathe181{50%{transform:translateY(-2px)}}@keyframes rig-dance181{0%,100%{transform:translate(-5px,0) rotate(-3deg)}50%{transform:translate(5px,-5px) rotate(3deg)}}
 @media(max-width:480px){.studio181{height:220px}}@media(prefers-reduced-motion:reduce){.rig-moving181{animation:none!important}.full-rig181 animateTransform{display:none}}
-</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.18.1 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
+</style><style id="sd182-css">
+.sd-scene182{position:relative;isolation:isolate;overflow:hidden;background:#1b1d2e;border:1px solid #46445c;border-radius:14px;height:280px;margin:10px 0 16px}
+.sd-set182{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sd-char182{position:absolute;left:50%;top:3%;height:92%;width:58%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;z-index:1}
+.sd-char182.sd-seated182{top:7%;height:83%}
+.sd-artist182{display:block;height:100%;width:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 5px 6px #12101b80)}
+.sd-front182{z-index:2}
+.sd-label182{position:absolute;z-index:3;left:12px;bottom:10px;display:flex;flex-direction:column;gap:4px;text-shadow:0 1px 4px #151422;pointer-events:none}
+.sd-label182 span{font-size:9px;letter-spacing:1.5px;color:#e8c78a}.sd-label182 strong{font-size:14px;color:#f4edf5}.sd-label182 small{font-size:11px;color:#c8bed4}
+.sd-compact182{height:218px}.compact-report98 .sd-compact182{height:146px}.ceremony80 .sd-compact182{height:190px}
+@media(max-width:480px){.sd-scene182{height:230px}.sd-compact182{height:185px}.sd-label182 strong{font-size:12px}.sd-label182 small{font-size:10px}.sd-char182{width:65%}}
+</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.18.2 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 const $=id=>document.getElementById(id), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)], fmt=n=>money56(n), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels=['보컬','댄스','비주얼','스타성','작곡','음악성','연기력','예능감','비즈니스','멘탈','체력'];const stateLabels=['명성','대중 호감도','팬덤 충성도','업계 평판','건강','스트레스'];
 const agencies=[{n:'ABOVE GROUND',min:0,fee:100,share:.8,g:1,global:0,pr:0},{n:'WAVE 뮤직',min:45,fee:1500,share:.65,g:2,global:5,pr:2},{n:'MS 엔터테인먼트',min:60,fee:7000,share:.5,g:3,global:12,pr:4},{n:'HYVE',min:76,fee:25000,share:.45,g:4,global:22,pr:6}];
@@ -1042,6 +1053,124 @@ activityMotion132=function(kind){
  let title={sing:'보컬 · 녹음',dance:'안무 · 퍼포먼스',acting:'대본 리허설',writing:'작곡 · 프로듀싱',fitness:'체력 훈련',style:'스타일링',talk:'방송 · 촬영',rest:'휴식 · 재충전'}[mode];
  return '<div class="motion132 studio181 studio-'+mode+'" role="img" aria-label="'+esc(title)+'"><div class="studio-floor181"></div><div class="studio-prop181">'+(mode==='rest'?'▰':mode==='writing'?'♫':mode==='sing'?'♪':mode==='acting'||mode==='talk'?'◉':mode==='fitness'?'◆':'')+'</div>'+fullArtist181(G,mode)+'<div class="motion-caption132">'+esc(title)+'</div></div>';
 };
+
+
+/* SD character artwork + shared motion library. All illustration parts are vector artwork,
+   not cropped portraits. Character IDs use the existing saved avatarSeed. */
+const sdLooks182={
+ male:[
+ {hair:'#302a42',shine:'#777087',skin:'#f4c7b5',eye:'#543b53',cut:'wave',wear:'#f5e6db',trim:'#c6a46c',acc:'ear',mood:'soft'},
+ {hair:'#20263e',shine:'#6e748d',skin:'#efc1ab',eye:'#39405c',cut:'part',wear:'#30334c',trim:'#b5a8cb',acc:'chain',mood:'sharp'},
+ {hair:'#765143',shine:'#c5997b',skin:'#f9c4af',eye:'#6c443a',cut:'fluffy',wear:'#e4b866',trim:'#f9f1f3',acc:'hood',mood:'smile'},
+ {hair:'#c9a16a',shine:'#ffe2b3',skin:'#f8d0bc',eye:'#8a664f',cut:'blond',wear:'#84394c',trim:'#e9bc79',acc:'ear',mood:'soft'},
+ {hair:'#29283d',shine:'#666581',skin:'#eec0ac',eye:'#534059',cut:'cap',wear:'#a99acb',trim:'#e9e2fb',acc:'phones',mood:'sharp'}],
+ female:[
+ {hair:'#4a293a',shine:'#a86c8b',skin:'#f8c8bb',eye:'#724456',cut:'ribbon',wear:'#f1c5d9',trim:'#fff3ef',acc:'ribbon',mood:'soft'},
+ {hair:'#202339',shine:'#655b86',skin:'#f5c9bd',eye:'#514363',cut:'straight',wear:'#303044',trim:'#d0a6d7',acc:'drop',mood:'sharp'},
+ {hair:'#d87ca2',shine:'#ffcee3',skin:'#ffd0c3',eye:'#a75379',cut:'twins',wear:'#f4b6d8',trim:'#fff0f4',acc:'bow',mood:'smile'},
+ {hair:'#caa06a',shine:'#ffe4b3',skin:'#f9cbb9',eye:'#8d5e4c',cut:'longwave',wear:'#8b3d59',trim:'#efc78c',acc:'drop',mood:'soft'},
+ {hair:'#30243d',shine:'#8b6d9d',skin:'#efb8a9',eye:'#593b60',cut:'pony',wear:'#a28bce',trim:'#e5dafa',acc:'hoop',mood:'sharp'}]
+};
+/* Positions are keyed in degrees at the shoulder/elbow/hip/knee, not whole-limb rotation.
+   A single action is shared by all 10 character skins. */
+const sdMotion182={
+ idle:{label:'대기',t:3.8,b:[0,-1,0,-1,0],h:[0,1,0,-1,0],a:[8,10,8,6,8],e:[-12,-15,-12,-10,-12],r:[-8,-10,-8,-6,-8],q:[12,15,12,10,12],l:[0,1,0,-1,0],k:[0,2,0,2,0]},
+ sing:{label:'보컬 · 녹음',t:2.4,b:[0,-2,0,-1,0],h:[-3,0,4,1,-3],a:[25,43,25,12,25],e:[-25,-48,-25,-14,-25],r:[-22,-25,-22,-18,-22],q:[155,150,155,152,155],l:[0,3,0,-2,0],k:[0,4,0,3,0],mouth:true},
+ dance:{label:'안무 · 퍼포먼스',t:1.6,b:[0,-4,1,-4,0],h:[-7,6,8,-6,-7],a:[55,115,35,70,55],e:[-75,-30,-100,-45,-75],r:[-35,-75,-55,-115,-35],q:[100,45,75,30,100],l:[-15,12,15,-12,-15],k:[22,-32,12,-35,22],move:[-12,0,12,0,-12]},
+ stage:{label:'라이브 공연',t:2.4,b:[0,-3,0,-2,0],h:[-6,2,6,0,-6],a:[48,100,65,25,48],e:[-40,-15,-50,-60,-40],r:[-24,-20,-25,-18,-24],q:[153,150,152,150,153],l:[-6,6,8,-4,-6],k:[10,-12,12,-8,10],move:[-4,0,4,0,-4],mouth:true},
+ acting:{label:'연기 · 대본 리허설',t:3.4,b:[0,-1,0,-2,0],h:[9,2,-5,4,9],a:[20,30,25,18,20],e:[-105,-115,-90,-105,-105],r:[-24,-55,-30,-18,-24],q:[100,75,110,120,100],l:[0,1,0,0,0],k:[0,2,0,2,0],mouth:true},
+ talk:{label:'예능 · 방송 촬영',t:2.6,b:[0,-2,0,-1,0],h:[-4,4,0,-3,-4],a:[30,60,25,52,30],e:[-45,-75,-25,-60,-45],r:[-20,-70,-35,-48,-20],q:[40,70,100,50,40],l:[0,1,0,-1,0],k:[0,3,0,3,0],mouth:true},
+ writing:{label:'작곡 · 건반 연주',t:1.8,b:[0,1,0,1,0],h:[8,11,6,10,8],a:[12,17,12,17,12],e:[-95,-110,-95,-110,-95],r:[-12,-17,-12,-17,-12],q:[110,95,110,95,110],l:[-65,-65,-65,-65,-65],k:[80,80,80,80,80],seat:true},
+ fitness:{label:'체력 · 웨이트 훈련',t:1.8,b:[0,-3,0,-3,0],h:[0,3,0,3,0],a:[12,16,12,16,12],e:[-25,-145,-25,-145,-25],r:[-12,-16,-12,-16,-12],q:[25,145,25,145,25],l:[-8,-8,-8,-8,-8],k:[4,14,4,14,4]},
+ style:{label:'비주얼 · 스타일링',t:3,b:[0,-1,0,-1,0],h:[-8,7,0,5,-8],a:[20,15,25,20,20],e:[-15,-25,-35,-15,-15],r:[-82,-98,-75,-92,-82],q:[100,115,120,110,100],l:[0,1,0,1,0],k:[0,2,0,2,0]},
+ rest:{label:'휴식 · 재충전',t:4,b:[0,1,0,1,0],h:[12,13,12,11,12],a:[15,15,15,15,15],e:[-75,-78,-75,-72,-75],r:[-15,-15,-15,-15,-15],q:[75,78,75,72,75],l:[-65,-65,-65,-65,-65],k:[80,80,80,80,80],seat:true,sleep:true},
+ audition:{label:'오디션 · 무대 평가',t:2.5,b:[0,-2,0,-1,0],h:[-3,1,3,0,-3],a:[20,55,30,15,20],e:[-25,-35,-40,-20,-25],r:[-22,-25,-22,-20,-22],q:[155,150,155,152,155],l:[0,3,0,-2,0],k:[0,4,0,3,0],mouth:true},
+ award:{label:'시상식 · 수상',t:3,b:[0,-2,0,-1,0],h:[-4,1,5,0,-4],a:[28,75,35,25,28],e:[-25,-45,-30,-15,-25],r:[-75,-105,-80,-65,-75],q:[30,25,45,35,30],l:[0,2,0,0,0],k:[0,3,0,3,0],mouth:true},
+ contract:{label:'소속사 · 계약',t:3.4,b:[0,1,0,1,0],h:[9,4,10,5,9],a:[22,26,22,26,22],e:[-95,-105,-95,-105,-95],r:[-18,-23,-18,-23,-18],q:[100,115,100,115,100],l:[-65,-65,-65,-65,-65],k:[80,80,80,80,80],seat:true},
+ ad:{label:'광고 · 화보 촬영',t:3,b:[0,-2,0,-1,0],h:[-9,2,9,-2,-9],a:[25,60,40,15,25],e:[-30,-65,-45,-20,-30],r:[-20,-35,-65,-25,-20],q:[40,75,50,30,40],l:[-6,3,6,-3,-6],k:[0,5,0,5,0]}
+};
+let sdSerial182=0;
+function sdArt182(c,mode='idle'){
+ const m=sdMotion182[mode]||sdMotion182.idle, female=c.gender107==='female',idx=((Math.abs(Number(c.avatarSeed)||0)%5)|0),p=sdLooks182[female?'female':'male'][idx],u='sd182_'+(++sdSerial182),quiet=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const D=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>',C=(x,y,r,fill,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>',E=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>',line=(d,stroke,w=1.6)=>D(d,'none','stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'),gr=n=>'url(#'+u+n+')';
+ const stroke='stroke="#30263e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"',dark='#322a40',light=p.shine;
+ const anim=(vals,type='rotate',dur=m.t,delay='0s')=>quiet?'':'<animateTransform attributeName="transform" type="'+type+'" values="'+vals.join(';')+'" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="'+dur+'s" begin="'+delay+'" repeatCount="indefinite"/>';
+ const rot=(vals,content,delay='0s')=>'<g transform="rotate('+vals[0]+')">'+anim(vals,'rotate',m.t,delay)+content+'</g>',shift=(x,y,content)=>'<g transform="translate('+x+' '+y+')">'+content+'</g>';
+ const skin=gr('skin'),hair=gr('hair'),formal=['award','contract'].includes(mode),sport=['dance','fitness'].includes(mode),home=mode==='rest',stage=['stage','award','ad'].includes(mode);
+ const cloth=formal?(female?'#703b58':'#33364e'):sport?(female?'#8574ad':'#465d79'):home?'#827a9a':p.wear,trim=formal?'#e9ca87':p.trim,inner=home?'#eae1ed':sport?'#e9eaf5':female?'#f5e4e8':'#f4eee8';
+ const jacket=gr('cloth'),pants=formal?'#343047':sport?'#39445c':female?'#4d405d':'#484054';
+ const defs='<defs><linearGradient id="'+u+'skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3d2"/><stop offset=".52" stop-color="'+p.skin+'"/><stop offset="1" stop-color="#d59089"/></linearGradient><linearGradient id="'+u+'hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="'+light+'"/><stop offset=".28" stop-color="'+p.hair+'"/><stop offset="1" stop-color="#282337"/></linearGradient><linearGradient id="'+u+'cloth" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="'+trim+'"/><stop offset=".25" stop-color="'+cloth+'"/><stop offset=".87" stop-color="'+cloth+'"/><stop offset="1" stop-color="#51445f"/></linearGradient><radialGradient id="'+u+'blush"><stop stop-color="#e993a3" stop-opacity=".72"/><stop offset="1" stop-color="#ef9da7" stop-opacity="0"/></radialGradient><linearGradient id="'+u+'iris" x2="0" y2="1"><stop stop-color="#36293e"/><stop offset=".75" stop-color="'+p.eye+'"/><stop offset="1" stop-color="#d19a9c"/></linearGradient></defs>';
+ let back='';
+ if(p.cut==='ribbon'||p.cut==='straight'||p.cut==='longwave')back=D('M-37 -88Q-53 -73 -49 -40Q-53 -16 -62 9Q-54 19 -40 10L-27 16 -14 -2H18L29 14 45 10Q62 18 58 1Q45 -26 48 -55Q52 -83 29 -96Z',hair,stroke)+line('M-44 -63Q-45 -27 -52 3M43 -58Q40 -28 49 4',light,2);
+ if(p.cut==='twins')back=D('M-33 -83Q-64 -81 -64 -56Q-64 -27 -51 -13Q-43 -25 -47 -42Q-31 -47 -26 -67Z M33 -83Q64 -81 64 -56Q64 -27 51 -13Q43 -25 47 -42Q31 -47 26 -67Z',hair,stroke)+line('M-55 -67Q-60 -46 -51 -31M55 -67Q60 -46 51 -31',light,3)+E(-43,-84,14,13,hair,stroke)+E(43,-84,14,13,hair,stroke);
+ if(p.cut==='pony')back=D('M25 -89Q54 -106 63 -80Q69 -52 52 -29Q45 -11 56 12Q38 9 34 -10Q31 -31 45 -58Q44 -79 24 -75Z',hair,stroke)+line('M48 -86Q63 -68 45 -39Q40 -25 46 -9',light,3);
+ if(back)back=rot([0,-3,1,3,0],back,'-.2s');
+ const face=E(-39,-41,7,10,skin,stroke)+E(39,-41,7,10,skin,stroke)+line('M-41 -44q7 -3 5 6M41 -44q-7 -3 -5 6','#d38d89',1.4)+D('M-41 -62Q-41 -87 0 -89Q41 -87 41 -62L38 -35Q33 -15 15 -7Q0 0 -15 -7Q-33 -15 -38 -35Z',skin,stroke)+E(-26,-28,10,6,gr('blush'))+E(26,-28,10,6,gr('blush'))+line('M0 -31q-3 4 2 5','#cb8d84',1.2)+D('M-2 -29Q0 -32 3 -29L2 -27Z','#f8dfca');
+ let eye=(side)=>{
+   let x=side*17,sharp=p.mood==='sharp',up=sharp?3:0;
+   const closed=line('M-11 0Q0 -6 11 0',dark,2.4);
+   if(m.sleep)return shift(x,-42,closed);
+   const eyeShape=D('M-11 '+up+'Q-8 -9 0 -9Q8 -9 11 '+(-up)+'Q8 7 0 7Q-9 7 -11 '+up+'Z','#fff9f6',stroke)+E(0,-.5,6.6,8,gr('iris'))+E(0,-.4,3.5,5.6,'#382b40')+C(-2.6,-3.6,2.6,'#fff')+C(2.6,2.8,1.2,'#ffe7eb')+line('M-12 '+up+'Q-6 -11 4 -8L11 '+(-up),dark,female?2.9:2.2)+(female?line('M10 -4l3 -3M8 -6l2 -4',dark,1.6):'');
+   return shift(x,-42,'<g transform="scale(1 1)">'+(quiet?'':'<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .08;1 1;1 1" keyTimes="0;.45;.48;.51;1" dur="4.7s" repeatCount="indefinite"/>')+eyeShape+'</g>');
+ };
+ const brows=line(p.mood==='sharp'?'M-29 -57L-8 -53M8 -53L29 -57':'M-28 -54Q-18 -60 -8 -55M8 -55Q18 -60 28 -54',p.hair,2.5);
+ const lips=m.sleep?line('M-5 -17q5 1 10 0','#a75d70',1.8):m.mouth?'<g>'+D('M-7 -18Q0 -20 7 -18Q6 -10 0 -10Q-6 -10 -7 -18Z','#923d59')+D('M-4 -13Q0 -16 4 -13Q2 -10 -2 -11Z','#e999a8')+(quiet?'':'<animateTransform attributeName="transform" type="translate" values="0 0;0 .5;0 0;0 .5;0 0" dur=".5s" repeatCount="indefinite"/>')+'</g>':p.mood==='smile'?D('M-9 -19Q0 -15 9 -19Q7 -8 0 -8Q-7 -8 -9 -19Z','#a44961')+D('M-6 -17Q0 -15 6 -17L5 -14H-5Z','#fff3ef'):line('M-6 -17Q0 -13 6 -17','#a75d70',1.9);
+ const cuts={
+ wave:'M-43 -48Q-55 -73 -38 -89Q-23 -103 -6 -99Q8 -108 25 -97Q48 -94 49 -72Q54 -61 40 -47L34 -70Q24 -52 13 -59Q18 -70 12 -78Q6 -58 -10 -60L-8 -78Q-18 -57 -32 -53L-36 -65Z',
+ part:'M-43 -48Q-50 -64 -44 -81Q-35 -99 -11 -98Q1 -105 10 -96Q39 -102 48 -77Q53 -60 41 -48L33 -71Q23 -78 12 -84L4 -56Q-3 -57 0 -83Q-18 -85 -33 -56L-35 -73Z',
+ fluffy:'M-44 -44Q-56 -57 -45 -70L-49 -78 -38 -80 -42 -90 -26 -89 -22 -102 -10 -95 3 -105 12 -96 27 -101 32 -92 45 -90 43 -82 51 -74Q56 -59 39 -45L32 -63 25 -59 17 -75 9 -59 0 -72 -9 -58 -17 -68 -27 -55 -32 -67Z',
+ blond:'M-43 -47Q-54 -71 -38 -91Q-22 -104 -3 -98Q13 -108 29 -93Q47 -89 50 -72L43 -48 35 -63 30 -76Q17 -84 10 -87Q11 -65 -2 -57Q-1 -73 -8 -83Q-19 -60 -33 -53L-36 -67Z',
+ cap:'M-43 -48Q-49 -65 -38 -81L37 -84Q52 -66 42 -47L35 -66 26 -53 16 -67 4 -56 -8 -67 -21 -54 -29 -69 -36 -58Z',
+ ribbon:'M-43 -46Q-51 -66 -40 -83Q-24 -101 0 -99Q28 -104 43 -83Q51 -67 43 -44L35 -67Q18 -73 6 -87Q-5 -63 -27 -58L-34 -66Z',
+ straight:'M-43 -42Q-50 -67 -39 -85Q-21 -103 0 -99Q24 -102 39 -85Q51 -69 43 -42L35 -68Q14 -72 0 -88Q-11 -72 -33 -66Z',
+ twins:'M-43 -47Q-50 -64 -39 -82Q-21 -105 0 -98Q24 -105 40 -82Q50 -61 43 -45L33 -65 25 -60 18 -74 10 -57 0 -71 -11 -57 -19 -71 -27 -59 -34 -67Z',
+ longwave:'M-43 -44Q-54 -64 -40 -87Q-22 -105 -4 -99Q18 -106 38 -88Q54 -69 43 -43L35 -62Q26 -79 7 -88Q-2 -66 -15 -57Q-33 -55 -36 -43L-37 -63Z',
+ pony:'M-43 -46Q-54 -66 -37 -88Q-20 -104 2 -99Q28 -105 43 -83Q52 -67 43 -46L35 -66Q18 -77 10 -89Q-8 -66 -29 -57L-35 -67Z'
+ };
+ let front=D(cuts[p.cut],hair,stroke)+line('M-36 -79Q-24 -94 -9 -94M8 -96Q29 -94 40 -79',light,3)+line('M-30 -83Q-19 -91 -14 -89M20 -89Q32 -86 34 -79',light,1.5)+line('M-40 -67Q-38 -58 -37 -54M41 -68Q43 -59 40 -55',light,1.2);
+ if(female&&['ribbon','straight','longwave'].includes(p.cut))front+=D('M-40 -65Q-39 -32 -45 -9Q-40 5 -31 8Q-37 -20 -29 -46L-31 -69Z M40 -65Q39 -32 45 -9Q40 5 31 8Q37 -20 29 -46L31 -69Z',hair,stroke)+line('M-37 -51Q-39 -18 -37 -3M37 -51Q39 -18 37 -3',light,1.7);
+ if(p.cut==='cap')front+=D('M-47 -75Q-48 -100 -14 -104Q19 -111 42 -94L47 -75Q21 -88 -18 -83L-55 -68Z','#484060',stroke)+line('M-35 -94Q-15 -103 13 -99','#a599c7',2)+D('M-20 -83Q7 -91 32 -85L35 -79Q7 -84 -20 -78Z','#232333')+D('M-14 -83L13 -85 14 -80 -13 -79Z','#c2b6d4');
+ const bow=(x,y)=>shift(x,y,D('M0 0Q-16 -14 -14 1Q-15 12 0 4Q14 15 14 1Q15 -10 0 0Z','#f5e8f5','stroke="#a77aab" stroke-width="1.2"')+C(0,2,3.6,'#d9b0df'));
+ let acc='';
+ if(p.acc==='ribbon')acc=bow(-39,-71)+bow(39,-71);
+ if(p.acc==='bow')acc=bow(-43,-86)+bow(43,-86);
+ if(['ear','drop','hoop','ribbon'].includes(p.acc)){let x=female?38:-39;acc+=female?E(x,-31,4.5,7.3,'none','stroke="#edcd85" stroke-width="2.5"'):C(x,-34,2.6,'#e6cf9c');if(p.acc==='drop')acc+=D('M'+x+' -24l-4 5 4 6 4 -6Z','#ffe2b0','stroke="#bc9768" stroke-width="1"');}
+ const head=back+face+brows+eye(-1)+eye(1)+lips+front+acc;
+ let top=D('M-7 -9H7L10 1Q0 8 -10 1Z',skin,stroke)+D('M-17 0Q0 6 17 0L22 12 16 42Q0 49 -16 42L-22 12Z',jacket,stroke)+D('M-8 1Q0 7 8 1L6 37H-6Z',inner)+line('M-17 3L-11 13 -15 19 -6 30M17 3L11 13 15 19 6 30',trim,2)+line('M-14 41Q0 45 14 41',trim,1.4);
+ if(female&&!sport&&!home)top+=D('M-13 30Q0 35 13 30L23 58Q0 66 -23 58Z',jacket,stroke)+line('M-11 36L-15 55M0 38V58M11 36L15 55',trim,1.1)+line('M-20 55Q0 61 20 55',trim,2);
+ else top+=D('M-17 38H17V45H-17Z',pants,stroke)+C(0,42,2,trim);
+ if(formal&&!female)top+=D('M-5 8L0 11 5 8 5 15 0 12 -5 15Z','#d5b67c');
+ if(p.acc==='chain'||stage)top+=line('M-9 2Q0 15 9 2','#dfbd83',1.5)+C(0,12,1.8,'#f1d99b');
+ if(p.acc==='phones'&&!formal)top+=line('M-13 -1Q0 17 13 -1','#38334c',4)+E(-11,9,5,7,'#29283c',stroke)+E(11,9,5,7,'#29283c',stroke);
+ if(p.acc==='hood'&&!formal)top+=line('M-14 1Q0 15 14 1','#f3eaf3',5)+line('M-5 7V20M5 7V20','#f4eff3',1.1);
+ function prop(side){if(side===1&&['sing','stage','audition'].includes(mode))return shift(0,22,D('M-3 -1H3V21H-3Z','#a9adbd',stroke)+E(0,-3,5.8,6.5,'#45475f',stroke)+line('M-3 -5L3 -5M-4 -2H4','#bfc4d3',.8));
+ if(side===1&&mode==='award')return shift(0,24,D('M-9 -10H9L7 -1Q4 5 0 5Q-4 5 -7 -1Z M-2 5H2V12H-2Z M-7 12H7V16H-7Z','#f4d286',stroke)+line('M-8 -7Q-16 -7 -8 1M8 -7Q16 -7 8 1','#f4d286',2));
+ if(mode==='fitness')return shift(0,22,line('M-12 0H12','#aab2c7',4)+D('M-13 -7H-8V7H-13Z M8 -7H13V7H8Z','#383d53',stroke));
+ if(side===-1&&mode==='acting')return shift(0,19,D('M-12 -9H11V14H-12Z','#fff1da',stroke)+line('M-8 -4H7M-8 1H7M-8 6H4','#a79a8e',1));
+ if(side===1&&mode==='style')return shift(0,20,D('M-2 -3H2V14H-2Z','#c0a9c8',stroke)+E(0,-7,7,8,'#e9d5e5',stroke)+line('M-3 -10L3 -5','#fff6ff',1.5));
+ if(side===1&&mode==='contract')return shift(0,19,line('M-2 -3L3 15','#e3c79f',2.4));return '';}
+ function arm(side){const upper=D('M-6 -2Q0 -7 6 -2L5 19Q0 23 -5 19Z',jacket,stroke)+line('M-3 1L-3 17',trim,1.3),lower=D('M-5 -2H5L4 14H-4Z',jacket,stroke)+D('M-4 12H4V17H-4Z',trim)+D('M-4 16Q-7 21 -3 25Q0 28 4 24Q7 20 4 16Z',skin,stroke)+line('M-1 20L-1 23M2 20L2 23','#ce918a',.7)+prop(side);
+ return shift(side*19,7,rot(side===-1?m.a:m.r,upper+shift(0,18,rot(side===-1?m.e:m.q,lower))));}
+ function leg(side){let skirt=female&&!sport&&!home,thigh=D('M-7 -2H7L6 17H-6Z',skirt?skin:pants,stroke),shin=D('M-6 -1H6L5 18H-5Z',skirt?skin:pants,stroke)+D('M-5 13H5V19H-5Z',skirt?inner:trim)+D('M-6 17H5Q10 19 11 24L10 27H-8L-9 23Z',sport||home?'#e9e6ee':dark,stroke)+line('M-7 25H10',trim,1.5);
+ let lv=m.seat?(side===-1?m.l:m.l.map(x=>-x)):side===-1?m.l:m.l.map(x=>-x),kv=side===-1?m.k:m.k.map(x=>-x);
+ return shift(side*10,skirt?50:42,rot(lv,thigh+shift(0,16,rot(kv,shin))));}
+ const dx=m.move||[0,0,0,0,0],dy=m.b,translation=dx.map((x,i)=>x+' '+dy[i]),foot=m.seat?71:86;
+ const headGroup=shift(0,-2,rot(m.h,head));
+ const model=leg(-1)+leg(1)+arm(-1)+top+arm(1)+headGroup;
+ return '<svg class="sd-artist182" viewBox="-75 -115 150 216" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+E(0,foot+3,32,5,'#100f1d','opacity=".3"')+'<g transform="translate('+translation[0]+')">'+anim(translation,'translate')+model+'</g></svg>';
+}
+function sdSet182(mode,u){
+ const m=sdMotion182[mode]||sdMotion182.idle,stroke='stroke="#8f86a3" stroke-opacity=".48" stroke-width="2"',stage=['stage','award','audition'].includes(mode),desk=['writing','contract'].includes(mode);
+ let bg=stage?'<path d="M12 0H388L355 22H45Z" fill="#17182b"/><path d="M40 10L8 205H150ZM360 10L250 205H392Z" fill="#d6afe7" opacity=".15"/><path d="M0 207Q200 178 400 207V240H0Z" fill="#363049"/><g fill="#f1d58f">'+Array.from({length:12},(_,i)=>'<circle cx="'+(19+i*33)+'" cy="19" r="3" opacity=".8"/>').join('')+'</g>':mode==='dance'||mode==='fitness'?'<rect x="25" y="24" width="350" height="123" rx="4" fill="#777d91" opacity=".22" '+stroke+'/><path d="M140 24V147M260 24V147M25 85H375" stroke="#9fa3b9" opacity=".25"/><path d="M15 155H385" stroke="#b69c83" stroke-width="6" opacity=".7"/>':mode==='rest'?'<rect x="94" y="115" width="212" height="70" rx="18" fill="#786683" '+stroke+'/><rect x="105" y="133" width="190" height="45" rx="12" fill="#a18aa1"/><rect x="82" y="147" width="31" height="47" rx="9" fill="#6e5e7e"/><rect x="287" y="147" width="31" height="47" rx="9" fill="#6e5e7e"/><path d="M320 160V53L350 28 380 53V58H320" fill="#d6ba85" opacity=".6"/>':desk?'<rect x="29" y="24" width="78" height="105" rx="5" fill="#353a51" '+stroke+'/><path d="M36 48H100M36 74H100M36 101H100" stroke="#c3a87d" opacity=".5"/><rect x="272" y="26" width="94" height="80" rx="5" fill="#222638" '+stroke+'/><path d="M282 66L294 52 307 77 320 45 335 67 352 50" stroke="#a9d3c5" stroke-width="2" fill="none"/>':mode==='sing'?'<g fill="#6d6683" opacity=".35">'+Array.from({length:7},(_,i)=>'<rect x="'+(18+i*53)+'" y="22" width="32" height="126" rx="3"/>').join('')+'</g><path d="M285 188V61L247 72" stroke="#9892ab" stroke-width="4"/><circle cx="243" cy="72" r="10" fill="#272b3b" '+stroke+'/>':mode==='style'?'<rect x="260" y="20" width="110" height="115" rx="8" fill="#77738d" opacity=".5" '+stroke+'/><g fill="#ffdeb1">'+Array.from({length:5},(_,i)=>'<circle cx="253" cy="'+(30+i*24)+'" r="3"/><circle cx="377" cy="'+(30+i*24)+'" r="3"/>').join('')+'</g><rect x="253" y="145" width="124" height="12" rx="4" fill="#9c8292"/>':'<rect x="24" y="26" width="100" height="85" rx="4" fill="#6c6680" opacity=".35" '+stroke+'/><path d="M74 26V111M24 68H124" stroke="#a9a4b8" opacity=".4"/><path d="M325 111V197M325 155L305 197M325 155L345 197" stroke="#827d95" stroke-width="3"/><rect x="305" y="91" width="41" height="26" rx="4" fill="#4e4b66" '+stroke+'/><circle cx="309" cy="104" r="7" fill="#b0a7b9"/>';
+ let foreground=desk?'<rect x="112" y="160" width="176" height="10" rx="3" fill="#aa8a78"/><path d="M119 170V213M281 170V213" stroke="#806b76" stroke-width="6"/>'+(mode==='writing'?'<rect x="122" y="148" width="156" height="14" rx="2" fill="#4f4b66"/>'+Array.from({length:20},(_,i)=>'<rect x="'+(125+i*7.5)+'" y="150" width="6.5" height="10" fill="#e6e2ec"/>'+ (i%3!==2?'<rect x="'+(130+i*7.5)+'" y="150" width="3" height="6" fill="#353345"/>':'')).join(''):'<rect x="170" y="148" width="57" height="13" fill="#f1e5d0"/><path d="M175 152H220M175 156H214" stroke="#978e86"/>'):'';
+ return {bg,foreground};
+}
+function sdScene182(c,mode,label,compact=false){
+ if(!c)return '';const m=sdMotion182[mode]||sdMotion182.idle,u='sdset'+(++sdSerial182),set=sdSet182(mode,u),seat=m.seat,artist=sdArt182(c,mode);
+ return '<div class="sd-scene182 sd-mode-'+mode+(compact?' sd-compact182':'')+'" role="img" aria-label="'+esc(label||m.label)+' · '+esc(c.name||'아티스트')+'"><svg class="sd-set182" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="'+u+'"><stop stop-color="#62546e"/><stop offset="1" stop-color="#171b2b"/></radialGradient></defs><rect width="400" height="240" fill="url(#'+u+')"/><path d="M0 172H400V240H0Z" fill="#29293d"/><path d="M0 172H400M20 240L150 172M380 240L250 172M0 207H400" stroke="#77738b" stroke-opacity=".25"/>'+set.bg+'</svg><div class="sd-char182'+(seat?' sd-seated182':'')+'">'+artist+'</div>'+(set.foreground?'<svg class="sd-set182 sd-front182" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+set.foreground+'</svg>':'')+'<div class="sd-label182"><span>ROAD TO GRAMMY</span><strong>'+esc(label||m.label)+'</strong><small>'+esc(c.name||'ARTIST')+'</small></div></div>';
+}
+scene56=function(k){const c=G||draft;const mode={audition:'audition',stage:'stage',album:'sing',award:'award',training:'dance',broadcast:'talk',rest:'rest',contract:'contract'}[k]||'idle';return sdScene182(c,mode,null,true);};
+activityMotion132=function(kind){let f=G.focus,mode=kind==='rest'?'rest':kind==='stage'?'stage':kind==='album'?(f===5?'writing':'sing'):kind==='broadcast'?(f===3?'acting':'talk'):kind==='audition'?'audition':({13:'sing',14:'dance',15:'style',16:'writing',17:'acting',18:'talk',19:'fitness',20:'style',9:'ad'}[f]||'dance');return sdScene182(G,mode,null,false);};
 
 cloudBoot78();
 </script></body></html>
