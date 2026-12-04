@@ -202,7 +202,21 @@ header h1{font-size:clamp(26px,3vw,36px)}header .tag{font-size:13px;font-weight:
 .investment136 .investment-actions137{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .investment136 .investment-actions137 button{width:100%;min-width:0;min-height:34px;height:auto;margin:0;padding:7px 3px}
 @media(max-width:600px){.investment136 .investment-values136>div{min-height:50px}}
-</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.18 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
+</style>
+<style id="rig181-css">
+.scene56.scene123 .scene123-artist .full-rig181{height:100%;width:auto;max-width:100%;overflow:visible}
+.scene123-artist:has(.full-rig181){animation:none;top:3%;bottom:3%}
+.studio181{height:260px;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 36%,#44465f,#171a2a 72%);isolation:isolate}
+.studio181 .full-rig181{height:94%;width:auto;max-width:70%;z-index:2;overflow:visible}
+.studio-floor181{position:absolute;inset:72% 0 0;background:repeating-linear-gradient(90deg,#303348 0 1px,transparent 1px 45px),linear-gradient(#303348,#141724);border-top:1px solid #68637d}
+.studio-prop181{position:absolute;right:16%;top:24%;font-size:38px;color:#d1b77f;opacity:.6}
+.rig-moving181{transform-origin:50% 90%;animation:rig-breathe181 2.6s ease-in-out infinite}
+.rig-dance{animation:rig-dance181 .8s ease-in-out infinite}
+.rig-fitness{animation:rig-dance181 1.2s ease-in-out infinite}
+.rig-rest{animation:rig-breathe181 4s ease-in-out infinite}
+@keyframes rig-breathe181{50%{transform:translateY(-2px)}}@keyframes rig-dance181{0%,100%{transform:translate(-5px,0) rotate(-3deg)}50%{transform:translate(5px,-5px) rotate(3deg)}}
+@media(max-width:480px){.studio181{height:220px}}@media(prefers-reduced-motion:reduce){.rig-moving181{animation:none!important}.full-rig181 animateTransform{display:none}}
+</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.18.1 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 const $=id=>document.getElementById(id), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)], fmt=n=>money56(n), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels=['보컬','댄스','비주얼','스타성','작곡','음악성','연기력','예능감','비즈니스','멘탈','체력'];const stateLabels=['명성','대중 호감도','팬덤 충성도','업계 평판','건강','스트레스'];
 const agencies=[{n:'ABOVE GROUND',min:0,fee:100,share:.8,g:1,global:0,pr:0},{n:'WAVE 뮤직',min:45,fee:1500,share:.65,g:2,global:5,pr:2},{n:'MS 엔터테인먼트',min:60,fee:7000,share:.5,g:3,global:12,pr:4},{n:'HYVE',min:76,fee:25000,share:.45,g:4,global:22,pr:6}];
@@ -1002,5 +1016,32 @@ function confirmCompose134(i){if(!G.composeDraft134||![0,1,2].includes(i))return
 const render134=render;render=function(){render134();if(!G?.composeDraft134||document.querySelector('.event-overlay'))return;let d=document.createElement('div');d.className='event-overlay';d.innerHTML='<section class="panel event-dialog"><div class="tag">MUSIC PRODUCTION</div><h2>작곡·프로듀싱 방향</h2><p>이번 분기 작업 방향을 하나 선택합니다.</p>'+['외부 아티스트 곡 제작','자작곡 연구','공동 작업'].map((n,i)=>'<button class="full" onclick="confirmCompose134('+i+')">'+n+'</button>').join('')+'<button class="full" onclick="G.composeDraft134=false;save();render()">취소</button></section>';$('app').appendChild(d);};
 function lockedActivity135(){if(!G||G.end||hospital48()||tvProjectActive())return null;return G.follow115?2:Number.isInteger(G.pendingActivity?.focus)?G.pendingActivity.focus:null;}
 function activityIncome138(){return 1+.25*Math.max(0,1-(G.st[0]||0)/90);}
+
+/* V1.18.1 — avatar-linked articulated full-body scenes. */
+const wardrobe181={
+ male:[['#232638','#4e5875','#e8d8c6','#edb99b'],['#4b3540','#93636e','#eee2d5','#e3ad92'],['#454039','#a78a65','#ded5c7','#e7b89a'],['#263c49','#668d9d','#d5e2e3','#d6a58c'],['#353044','#816b9f','#e9dced','#f0c4a9']],
+ female:[['#493a55','#b18cad','#f1dce5','#f1c1a9'],['#45332d','#b68b69','#f1dfc9','#e7b093'],['#303d53','#7699b6','#e6e5ed','#f2c7af'],['#483646','#ad718b','#f1dbe7','#d9a18b'],['#3e4641','#85a99a','#e5e8d9','#e9b79a']]
+};
+let rigSerial181=0;
+function fullArtist181(c,mode='idle'){
+ if(!c)return '';
+ const sex=c.gender107==='female'?'female':'male',female=sex==='female',idx=Math.abs(c.avatarSeed||0)%5, pal=wardrobe181[sex][idx]||wardrobe181[sex][0],id='rtgRig'+(++rigSerial181);
+ const formal=['award','contract'].includes(mode),sport=['dance','fitness'].includes(mode),rest=mode==='rest',seated=rest||mode==='writing';
+ const coat=formal?'#222331':sport?'#414e65':rest?'#777384':pal[0],accent=formal?'#d8b875':sport?pal[1]:pal[1],shirt=pal[2],skin=pal[3],pants=formal?'#242431':sport?'#303d53':pal[0],src=portrait109(c);
+ const motion=(from,to,dur,begin='0s')=>'<animateTransform attributeName="transform" type="rotate" values="'+from+';'+to+';'+from+'" dur="'+dur+'s" begin="'+begin+'" repeatCount="indefinite"/>';
+ const arm=(side)=>{let right=side===1,x=side*20,y=65,rot=mode==='sing'&&right?-115:mode==='award'&&right?-135:mode==='talk'&&right?-64:mode==='writing'&&right?-70:mode==='acting'&&right?-65:mode==='fitness'?-70*side:mode==='style'&&right?-95:mode==='dance'?-55*side:side*5;let swing=mode==='dance'?45:mode==='fitness'?35:rest?0:8;
+ let prop=right&&mode==='sing'?'<rect x="-3" y="43" width="6" height="21" rx="2" fill="#aab3c7"/><rect x="-5" y="40" width="10" height="9" rx="4" fill="#424757"/>':right&&mode==='award'?'<path d="M-8 43H8L5 53H-5Z M-2 53H2V62H-2Z M-7 62H7V65H-7Z" fill="#e7c47e"/>':right&&mode==='acting'?'<rect x="-12" y="44" width="24" height="29" rx="2" fill="#e5d9bd"/><path d="M-8 50H8M-8 55H8M-8 60H5" stroke="#8b7c68"/>':mode==='fitness'?'<path d="M-11 52H11" stroke="#b7becd" stroke-width="4"/><path d="M-11 46V58M11 46V58" stroke="#424b60" stroke-width="7"/>':'';
+ return '<g transform="translate('+x+' '+y+')"><g transform="rotate('+rot+')">'+(swing?motion(rot-swing,rot+swing,mode==='dance'?.8:1.8,right?'0s':'-.4s'):'')+'<path d="M-7 0Q0-5 7 0L6 25 5 46H-5L-6 25Z" fill="'+coat+'" stroke="#171b29" stroke-width="1.2"/><path d="M-4 5L-3 40" stroke="'+accent+'" stroke-width="1.5" opacity=".65"/><path d="M-5 42H5V49H-5Z" fill="'+shirt+'"/><path d="M-4 48Q-7 53-3 57H3Q7 53 4 48Z" fill="'+skin+'"/>'+prop+'</g></g>';};
+ const leg=(side)=>{let x=side*10,rot=mode==='dance'?side*12:mode==='fitness'?side*8:side*3,sw=mode==='dance'?15:mode==='fitness'?8:0;return '<g transform="translate('+x+' 112)"><g transform="rotate('+rot+')">'+(sw?motion(rot-sw,rot+sw,.8,side===1?'-.4s':'0s'):'')+'<path d="M-10 0H10L8 '+(seated?19:35)+' 6 '+(seated?39:65)+'H-7L-9 35Z" fill="'+pants+'" stroke="#171b29" stroke-width="1.3"/><path d="M-6 5L-4 '+(seated?35:60)+'" stroke="'+accent+'" opacity=".35"/><path d="M-7 '+(seated?38:64)+'H6L'+(side*13)+' '+(seated?44:70)+'H-9V'+(seated?41:67)+'Z" fill="'+(sport?'#e5e7ed':'#171925')+'"/><path d="M-9 '+(seated?44:70)+'H'+(side===1?13:6)+'" stroke="#a7a7b2" stroke-width="1.5"/></g></g>';};
+ return '<svg class="full-rig181" viewBox="-65 -5 130 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="M-28 10Q-28-2 0-2Q28-2 28 17L'+(female?'29 57 17 64 -17 64 -29 57':'24 42 15 53 -15 53 -24 42')+'Z"/></clipPath></defs><ellipse cy="'+(seated?157:184)+'" rx="34" ry="5" fill="#090b14" opacity=".55"/><g class="rig-moving181 rig-'+mode+'">'+leg(-1)+leg(1)+arm(-1)+'<path d="M-7 43H7V61H-7Z" fill="'+skin+'"/><path d="M-20 59L-9 54 0 59 9 54 20 59 17 84 '+(female?'13 99 20 116 -20 116 -13 99':'19 114 -19 114')+' -17 84Z" fill="'+coat+'" stroke="#171b29" stroke-width="1.4"/><path d="M-9 54L0 64 9 54 6 102H-6Z" fill="'+shirt+'"/><path d="M-10 55L-15 68 -5 82 -9 91M10 55L15 68 5 82 9 91" fill="none" stroke="'+accent+'" stroke-width="2"/><path d="M-18 111H18" stroke="'+accent+'" opacity=".7"/><circle cy="91" r="1.5" fill="'+accent+'"/>'+arm(1)+'<image href="'+esc(src)+'" x="-30" y="-8" width="60" height="69" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/></g></svg>';
+}
+const oldScene181=scene56;
+scene56=function(k){let c=G||draft;if(!c)return '';let mode={audition:'sing',stage:'dance',album:'sing',award:'award',training:'fitness',broadcast:'talk',rest:'rest',contract:'idle'}[k]||'idle';return oldScene181(k).replace(/<div class="scene123-artist">[\s\S]*?<\/div>/,'<div class="scene123-artist">'+fullArtist181(c,mode)+'</div>');};
+activityMotion132=function(kind){
+ let f=G.focus,mode=kind==='training'?({14:'dance',17:'acting',16:'writing',19:'fitness',15:'style',18:'talk'}[f]||'sing'):kind==='album'?(f===5?'writing':'sing'):kind==='stage'?'dance':kind==='broadcast'?(f===3?'acting':'talk'):kind==='rest'?'rest':kind==='audition'?'sing':'talk';
+ let title={sing:'보컬 · 녹음',dance:'안무 · 퍼포먼스',acting:'대본 리허설',writing:'작곡 · 프로듀싱',fitness:'체력 훈련',style:'스타일링',talk:'방송 · 촬영',rest:'휴식 · 재충전'}[mode];
+ return '<div class="motion132 studio181 studio-'+mode+'" role="img" aria-label="'+esc(title)+'"><div class="studio-floor181"></div><div class="studio-prop181">'+(mode==='rest'?'▰':mode==='writing'?'♫':mode==='sing'?'♪':mode==='acting'||mode==='talk'?'◉':mode==='fitness'?'◆':'')+'</div>'+fullArtist181(G,mode)+'<div class="motion-caption132">'+esc(title)+'</div></div>';
+};
+
 cloudBoot78();
 </script></body></html>
