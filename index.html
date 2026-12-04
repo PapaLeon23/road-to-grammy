@@ -1114,7 +1114,7 @@ function sdArt182(c,mode='idle'){
    return shift(x,-42,'<g transform="scale(1 1)">'+(quiet?'':'<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .08;1 1;1 1" keyTimes="0;.45;.48;.51;1" dur="4.7s" repeatCount="indefinite"/>')+eyeShape+'</g>');
  };
  const brows=line(p.mood==='sharp'?'M-29 -57L-8 -53M8 -53L29 -57':'M-28 -54Q-18 -60 -8 -55M8 -55Q18 -60 28 -54',p.hair,2.5);
- const lips=m.sleep?line('M-5 -17q5 1 10 0','#a75d70',1.8):m.mouth?'<g>'+D('M-7 -18Q0 -20 7 -18Q6 -10 0 -10Q-6 -10 -7 -18Z','#923d59')+D('M-4 -13Q0 -16 4 -13Q2 -10 -2 -11Z','#e999a8')+(quiet?'':'<animateTransform attributeName="transform" type="translate" values="0 0;0 .5;0 0;0 .5;0 0" dur=".5s" repeatCount="indefinite"/>')+'</g>':p.mood==='smile'?D('M-9 -19Q0 -15 9 -19Q7 -8 0 -8Q-7 -8 -9 -19Z','#a44961')+D('M-6 -17Q0 -15 6 -17L5 -14H-5Z','#fff3ef'):line('M-6 -17Q0 -13 6 -17','#a75d70',1.9);
+ const lips=m.sleep?line('M-5 -17q5 1 10 0','#a75d70',1.8):m.mouth?shift(0,-16,'<g transform="scale(1 1)">'+D('M-7 -2Q0 -4 7 -2Q6 6 0 6Q-6 6 -7 -2Z','#923d59')+D('M-4 3Q0 0 4 3Q2 6 -2 5Z','#e999a8')+(quiet?'':'<animateTransform attributeName="transform" type="scale" values="1 .35;1 1;.85 .6;1 1;1 .35" keyTimes="0;.25;.5;.75;1" dur=".62s" repeatCount="indefinite"/>')+'</g>'):p.mood==='smile'?D('M-9 -19Q0 -15 9 -19Q7 -8 0 -8Q-7 -8 -9 -19Z','#a44961')+D('M-6 -17Q0 -15 6 -17L5 -14H-5Z','#fff3ef'):line('M-6 -17Q0 -13 6 -17','#a75d70',1.9);
  const cuts={
  wave:'M-43 -48Q-55 -73 -38 -89Q-23 -103 -6 -99Q8 -108 25 -97Q48 -94 49 -72Q54 -61 40 -47L34 -70Q24 -52 13 -59Q18 -70 12 -78Q6 -58 -10 -60L-8 -78Q-18 -57 -32 -53L-36 -65Z',
  part:'M-43 -48Q-50 -64 -44 -81Q-35 -99 -11 -98Q1 -105 10 -96Q39 -102 48 -77Q53 -60 41 -48L33 -71Q23 -78 12 -84L4 -56Q-3 -57 0 -83Q-18 -85 -33 -56L-35 -73Z',
@@ -1156,7 +1156,7 @@ function sdArt182(c,mode='idle'){
  return shift(side*10,skirt?50:42,rot(lv,thigh+shift(0,16,rot(kv,shin))));}
  const dx=m.move||[0,0,0,0,0],dy=m.b,translation=dx.map((x,i)=>x+' '+dy[i]),foot=m.seat?71:86;
  const headGroup=shift(0,-2,rot(m.h,head));
- const model=leg(-1)+leg(1)+arm(-1)+top+arm(1)+headGroup;
+ const model=leg(-1)+leg(1)+arm(-1)+top+headGroup+arm(1);
  return '<svg class="sd-artist182" viewBox="-75 -115 150 216" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+E(0,foot+3,32,5,'#100f1d','opacity=".3"')+'<g transform="translate('+translation[0]+')">'+anim(translation,'translate')+model+'</g></svg>';
 }
 function sdSet182(mode,u){
