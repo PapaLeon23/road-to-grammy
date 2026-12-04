@@ -238,7 +238,7 @@ header h1{font-size:clamp(26px,3vw,36px)}header .tag{font-size:13px;font-weight:
 .sd-mode-writing .sd-char182,.sd-mode-contract .sd-char182{top:18%;height:66%}
 .sd-mode-rest .sd-char182{top:24%;height:65%}
 @media(max-width:480px){.sd-scene182{height:230px}.sd-compact182{height:185px}.sd-char182{height:60%;width:40%;top:30%}.sd-compact182 .sd-char182{width:40%}.sd-label182{left:7px;bottom:7px;padding:5px 7px}}
-</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.18.3 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
+</style><style id="room185-css">.room185{height:auto!important;aspect-ratio:8/3;background:#44384e;overflow:hidden;margin:10px 0 15px}.room-art185{display:block;width:100%;height:100%;max-height:none!important}.room-caption185{position:absolute;bottom:9px;left:10px;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;background:#201d30cf;max-width:90%;color:#f4e9e8;z-index:3;font-size:11px;font-weight:650}.room-caption185 small{font-size:10px;color:#d2bdc8;font-weight:400}.roomcompact185{aspect-ratio:8/3}.compact-report98 .roomcompact185,.ceremony80 .roomcompact185{height:auto!important;max-height:none!important}@media(max-width:480px){.room185{aspect-ratio:8/3}.room-caption185{bottom:4px;left:5px;padding:3px 5px;font-size:10px}.room-caption185 small{font-size:9px}}</style></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · V1.18.4 · CLOUD EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 const $=id=>document.getElementById(id), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rnd(0,a.length-1)], fmt=n=>money56(n), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels=['보컬','댄스','비주얼','스타성','작곡','음악성','연기력','예능감','비즈니스','멘탈','체력'];const stateLabels=['명성','대중 호감도','팬덤 충성도','업계 평판','건강','스트레스'];
 const agencies=[{n:'ABOVE GROUND',min:0,fee:100,share:.8,g:1,global:0,pr:0},{n:'WAVE 뮤직',min:45,fee:1500,share:.65,g:2,global:5,pr:2},{n:'MS 엔터테인먼트',min:60,fee:7000,share:.5,g:3,global:12,pr:4},{n:'HYVE',min:76,fee:25000,share:.45,g:4,global:22,pr:6}];
@@ -1094,7 +1094,7 @@ const sdMotion182={
  writing:{label:'작곡 · 건반 연주',t:1.8,b:[0,1,0,1,0],h:[8,11,6,10,8],a:[12,17,12,17,12],e:[-95,-110,-95,-110,-95],r:[-12,-17,-12,-17,-12],q:[110,95,110,95,110],l:[-65,-65,-65,-65,-65],k:[80,80,80,80,80],seat:true},
  fitness:{label:'체력 · 웨이트 훈련',t:1.8,b:[0,-3,0,-3,0],h:[0,3,0,3,0],a:[12,16,12,16,12],e:[-25,-145,-25,-145,-25],r:[-12,-16,-12,-16,-12],q:[25,145,25,145,25],l:[-8,-8,-8,-8,-8],k:[4,14,4,14,4]},
  style:{label:'비주얼 · 스타일링',t:3,b:[0,-1,0,-1,0],h:[-8,7,0,5,-8],a:[20,15,25,20,20],e:[-15,-25,-35,-15,-15],r:[-82,-98,-75,-92,-82],q:[100,115,120,110,100],l:[0,1,0,1,0],k:[0,2,0,2,0]},
- rest:{label:'휴식 · 재충전',t:4,b:[0,1,0,1,0],h:[12,13,12,11,12],a:[15,15,15,15,15],e:[-75,-78,-75,-72,-75],r:[-15,-15,-15,-15,-15],q:[75,78,75,72,75],l:[-65,-65,-65,-65,-65],k:[80,80,80,80,80],seat:true,sleep:true},
+ rest:{label:'휴식 · 재충전',t:4,b:[0,1,0,1,0],h:[12,13,12,11,12],a:[15,15,15,15,15],e:[-75,-78,-75,-72,-75],r:[-15,-15,-15,-15,-15],q:[75,78,75,72,75],l:[-37,-37,-37,-37,-37],k:[62,62,62,62,62],seat:true,sleep:true},
  audition:{label:'오디션 · 무대 평가',t:2.5,b:[0,-2,0,-1,0],h:[-3,1,3,0,-3],a:[20,55,30,15,20],e:[-25,-35,-40,-20,-25],r:[-22,-25,-22,-20,-22],q:[155,150,155,152,155],l:[0,3,0,-2,0],k:[0,4,0,3,0],mouth:true},
  award:{label:'시상식 · 수상',t:3,b:[0,-2,0,-1,0],h:[-4,1,5,0,-4],a:[28,75,35,25,28],e:[-25,-45,-30,-15,-25],r:[-75,-105,-80,-65,-75],q:[30,25,45,35,30],l:[0,2,0,0,0],k:[0,3,0,3,0],mouth:true},
  contract:{label:'소속사 · 계약',t:3.4,b:[0,1,0,1,0],h:[9,4,10,5,9],a:[22,26,22,26,22],e:[-95,-105,-95,-105,-95],r:[-18,-23,-18,-23,-18],q:[100,115,100,115,100],l:[-65,-65,-65,-65,-65],k:[80,80,80,80,80],seat:true},
@@ -1118,10 +1118,10 @@ function sdArt182(c,mode='idle'){
  if(back)back=rot([0,-3,1,3,0],back,'-.2s');
  const face=E(-39,-41,7,10,skin,stroke)+E(39,-41,7,10,skin,stroke)+line('M-41 -44q7 -3 5 6M41 -44q-7 -3 -5 6','#d38d89',1.4)+D('M-40 -61C-40 -83 -21 -91 0 -91S40 -83 40 -61L38 -38C36 -21 21 -9 10 -7Q0 -3 -10 -7C-21 -9 -36 -21 -38 -38Z',skin,stroke)+E(-25,-30,12,7,gr('blush'))+E(25,-30,12,7,gr('blush'))+line('M-2 -28q2 2 4 0','#d89480',1.2)+E(0,-31,1.6,1,'#ffe7d4');
  let eye=(side)=>{
-   const x=side*17,sharp=p.mood==='sharp',smile=p.mood==='smile',up=sharp?2:0,edge='#59404a';
+   const x=side*(female?17:16),sharp=p.mood==='sharp',smile=p.mood==='smile',up=sharp?3:0,edge=p.hair;
    const closed=line('M-10 0Q0 -5 10 0',edge,2.5);
    if(m.sleep)return shift(x,-43,closed);
-   const shape=D('M-11 '+up+'Q-6 -7 0 -6Q7 -7 11 '+(-up)+'Q7 5 0 5Q-7 5 -11 '+up+'Z','#fff3e9')+E(0,-.5,5.4,6.2,gr('iris'))+E(0,-.9,3.5,4.5,'#493141')+C(-1.9,-2.7,1.8,'#fffaf3')+C(1.8,2.4,.8,'#ffe9d7')+line('M-11 '+up+'Q-7 -7 0 -6Q7 -7 11 '+(-up),edge,female?2.6:2.2)+line('M-7 3Q0 6 7 3','#c48179',.85)+(female?line(side===-1?'M-10 -1l-2 -3':'M10 -1l2 -3',edge,1.5):'');
+   const shape=D('M-11 '+up+'Q-6 -7 0 -6Q7 -7 11 '+(-up)+'Q7 5 0 5Q-7 5 -11 '+up+'Z','#fff3e9')+E(0,-.5,5.9,6.2,gr('iris'))+E(0,-.9,3.7,4.5,'#392b40')+C(-1.9,-2.7,1.8,'#fffaf3')+C(1.8,2.4,.8,'#ffe9d7')+line('M-11 '+up+'Q-7 -7 0 -6Q7 -7 11 '+(-up),edge,female?2.9:2.0)+line('M-7 3Q0 6 7 3','#c48179',.85)+(female?line(side===-1?'M-10 -1l-2 -3':'M10 -1l2 -3',edge,1.5):'');
    return shift(x,-43,'<g transform="scale(1 1)">'+(quiet?'':'<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .12;1 1;1 1" keyTimes="0;.45;.48;.51;1" dur="4.7s" repeatCount="indefinite"/>')+shape+'</g>');
  };
  const brows=line(p.mood==='sharp'?'M-29 -57L-8 -53M8 -53L29 -57':'M-28 -54Q-18 -60 -8 -55M8 -55Q18 -60 28 -54',p.hair,1.8);
@@ -1132,7 +1132,7 @@ function sdArt182(c,mode='idle'){
  fluffy:'M-44 -44Q-56 -57 -45 -70L-49 -78 -38 -80 -42 -90 -26 -89 -22 -102 -10 -95 3 -105 12 -96 27 -101 32 -92 45 -90 43 -82 51 -74Q56 -59 39 -45L32 -63 25 -59 17 -75 9 -59 0 -72 -9 -58 -17 -68 -27 -55 -32 -67Z',
  blond:'M-43 -47Q-54 -71 -38 -91Q-22 -104 -3 -98Q13 -108 29 -93Q47 -89 50 -72L43 -48 35 -63 30 -76Q17 -84 10 -87Q11 -65 -2 -57Q-1 -73 -8 -83Q-19 -60 -33 -53L-36 -67Z',
  cap:'M-43 -48Q-49 -65 -38 -81L37 -84Q52 -66 42 -47L35 -66 26 -53 16 -67 4 -56 -8 -67 -21 -54 -29 -69 -36 -58Z',
- ribbon:'M-43 -46Q-51 -66 -40 -83Q-24 -101 0 -99Q28 -104 43 -83Q51 -67 43 -44L35 -67Q18 -73 6 -87Q-5 -63 -27 -58L-34 -66Z',
+ ribbon:'M-43 -44Q-53 -66 -40 -84Q-25 -103 -2 -99Q24 -106 43 -84Q53 -67 43 -40L36 -60Q25 -72 11 -84Q2 -91 -3 -93Q-14 -77 -29 -65L-36 -54Z',
  straight:'M-43 -42Q-50 -67 -39 -85Q-21 -103 0 -99Q24 -102 39 -85Q51 -69 43 -42L35 -68Q14 -72 0 -88Q-11 -72 -33 -66Z',
  twins:'M-43 -47Q-50 -64 -39 -82Q-21 -105 0 -98Q24 -105 40 -82Q50 -61 43 -45L33 -65 25 -60 18 -74 10 -57 0 -71 -11 -57 -19 -71 -27 -59 -34 -67Z',
  longwave:'M-43 -44Q-54 -64 -40 -87Q-22 -105 -4 -99Q18 -106 38 -88Q54 -69 43 -43L35 -62Q26 -79 7 -88Q-2 -66 -15 -57Q-33 -55 -36 -43L-37 -63Z',
@@ -1143,7 +1143,7 @@ function sdArt182(c,mode='idle'){
  if(p.cut==='cap')front+=D('M-47 -75Q-48 -100 -14 -104Q19 -111 42 -94L47 -75Q21 -88 -18 -83L-55 -68Z','#484060',stroke)+line('M-35 -94Q-15 -103 13 -99','#a599c7',2)+D('M-20 -83Q7 -91 32 -85L35 -79Q7 -84 -20 -78Z','#232333')+D('M-14 -83L13 -85 14 -80 -13 -79Z','#c2b6d4');
  const bow=(x,y)=>shift(x,y,D('M0 0Q-16 -14 -14 1Q-15 12 0 4Q14 15 14 1Q15 -10 0 0Z','#f5e8f5','stroke="#a77aab" stroke-width="1.2"')+C(0,2,3.6,'#d9b0df'));
  let acc='';
- if(p.acc==='ribbon')acc=bow(-39,-71)+bow(39,-71);
+ if(p.acc==='ribbon')acc=bow(-43,-72)+bow(44,-72)+line('M26 -66l12 4M27 -61l12 4','#f9e6f0',2)+E(39,-28,2.7,4.5,'#f4e5ed')+C(39,-35,2.3,'#fff3f4');
  if(p.acc==='bow')acc=bow(-43,-86)+bow(43,-86);
  if(['ear','drop','hoop','ribbon'].includes(p.acc)){let x=female?38:-39;acc+=female?E(x,-31,4.5,7.3,'none','stroke="#edcd85" stroke-width="2.5"'):C(x,-34,2.6,'#e6cf9c');if(p.acc==='drop')acc+=D('M'+x+' -24l-4 5 4 6 4 -6Z','#ffe2b0','stroke="#bc9768" stroke-width="1"');}
  const head=back+face+brows+eye(-1)+eye(1)+lips+front+acc;
@@ -1201,6 +1201,68 @@ function confirmAdBatch183(){
  if(G.shortQueue.length){if(flowValid131())flowAnimate131(Math.min(76,quarterFlow131.progress+12),'다음 일정 진행 중',render,850);else render();}else season();
 }
 shortPanel29=function(){return G.shortQueue?.[0]?.deal55?.kind==='ad'?adBatchPanel183():originalShortPanel183();};
+
+
+/* One shared coordinate system for the room, furniture, character and props. */
+function room185(c,mode,label,compact=false){
+ if(!c)return '';const m=sdMotion182[mode]||sdMotion182.idle,u='room185_'+(++sdSerial182);
+ const R=(x,y,w,h,f,rx=0,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" '+extra+'/>',P=(d,f,e='')=>'<path d="'+d+'" fill="'+f+'" '+e+'/>',L=(d,s,w=1)=>P(d,'none','stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'),E=(x,y,rx,ry,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>',C=(x,y,r,f)=>E(x,y,r,r,f),T=(x,y,t,size=9,color='#e4d9e1')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" font-family="system-ui,sans-serif" letter-spacing="1">'+esc(t)+'</text>',Gx=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>',gr=n=>'url(#'+u+n+')';
+ const stage=['stage','award','audition'].includes(mode),practice=['dance','fitness'].includes(mode),desk=['writing','contract'].includes(mode),home=mode==='rest',studio=mode==='sing',beauty=mode==='style',film=['acting','talk','ad'].includes(mode);
+ let wall=home?'#79666c':studio?'#4b536d':practice?'#5b6575':stage?'#35304e':desk?'#54536b':'#5f536b',floor=home?'#98766a':practice?'#a59789':stage?'#53435e':'#796b73';
+ let bg=R(0,0,640,240,gr('wall'))+R(0,153,640,87,gr('floor'))+L('M0 153H640','#c5ada3',2)+L('M0 158H640','#443749',3),fg='',x=320,y=54,w=114,hh=164;
+ for(let i=0;i<10;i++)bg+=L('M'+(i*75-30)+' 240L'+(90+i*53)+' 158','#d3b7a329');
+ for(let yy of [178,201,228])bg+=L('M0 '+yy+'H640','#30283c32');
+ const plant=(x,y)=>Gx(x,y,E(0,3,17,4,'#24203355')+P('M-11 -16H11L8 4H-8Z','#be8b78')+R(-13,-18,26,6,'#d5ab92',2)+L('M0 -17V-52M0 -31L-14 -43M0 -35L15 -49','#719b8b',2)+P('M-1 -40Q-19 -60 -20 -45Q-15 -32 -1 -40M1 -45Q18 -65 20 -49Q12 -37 1 -45M0 -52Q-11 -73 1 -73Q12 -64 0 -52','#8cb4a0')+P('M0 -33Q18 -44 21 -31Q10 -23 0 -33M-1 -27Q-20 -40 -23 -28Q-13 -20 -1 -27','#5e8c83'));
+ const win=(x,y,w,h)=>Gx(x,y,R(-5,-5,w+10,h+10,'#bba4aa',3)+R(0,0,w,h,gr('sky'))+Array.from({length:12},(_,i)=>R(i*w/12,h-12-(i*19%45),w/13,12+(i*19%45),'#494d6b')).join('')+Array.from({length:20},(_,i)=>R(5+i*23%(w-8),h-8-i*13%(h/2),2,2,'#e8c995')).join('')+L('M'+w/2+' 0V'+h+'M0 '+h/2+'H'+w,'#d3bbc2',3)+R(-8,h,w+16,5,'#c0a4a0',1));
+ const lamp=(x,y)=>Gx(x,y,E(0,4,23,4,'#30263d55')+L('M0 0V-109','#d7b99b',3)+E(0,-108,36,29,'#e8c18722')+P('M-17 -136H17L27 -103H-27Z','#e8cc9d')+L('M-25 -103H25','#b69575',2)+E(0,0,16,4,'#a88b7c'));
+ const rug=(x,y,rx,ry)=>E(x,y,rx,ry,'#43384d55')+E(x,y-1,rx-4,ry-3,'#c1a5a1')+E(x,y-1,rx-10,ry-6,'#a38b98');
+ const shelf=(x,y)=>Gx(x,y,R(0,0,84,112,'#4a394b',3)+R(5,5,74,102,'#74606a')+Array.from({length:3},(_,j)=>R(5,34+j*33,74,4,'#b18d79')+Array.from({length:7},(_,i)=>R(9+i*10,12+j*33+(i*3%9),7,22-(i*3%9),['#ad878c','#d2b494','#778b9b','#c8a0b5'][i%4],1)).join('')).join(''));
+ const poster=(x,y,text)=>Gx(x,y,R(0,0,49,63,'#c3a9a0',2)+R(3,3,43,57,'#463c58')+C(25,22,13,'#c4a0bf')+P('M10 48L24 24 39 48Z','#766c8e')+T(8,55,text,5,'#f0ded6'));
+ const speaker=(x,y)=>Gx(x,y,R(0,0,33,55,'#282638',4)+C(16,35,12,'#5f586d')+C(16,35,6,'#333143')+C(16,13,6,'#8c8297')+C(16,13,3,'#333143'));
+ const camera=(x,y)=>Gx(x,y,L('M0 12V79M0 45L-22 79M0 45L22 79','#302f43',4)+R(-22,-14,44,28,'#343345',4)+R(22,-7,13,14,'#777185',2)+C(-9,0,8,'#756e82')+C(-9,0,4,'#a6b5cc')+R(-5,-22,18,8,'#343345',2));
+ if(home){
+   bg+=win(45,22,145,105)+shelf(510,31)+lamp(455,184)+plant(582,193)+poster(226,21,'ART')+poster(284,21,'MUSIC')+rug(320,211,182,23);
+   bg+=E(320,190,151,13,'#382c3b66')+R(188,101,264,74,'#655466',15)+R(200,111,240,54,'#a58b9d',12)+R(207,145,226,30,'#b39aa8',7)+L('M320 112V145M205 149H435','#806b83',2)+R(177,139,33,48,'#796779',10)+R(430,139,33,48,'#796779',10)+R(191,178,258,9,'#6f5669',3)+R(199,187,10,10,'#4e404d')+R(431,187,10,10,'#4e404d')+R(215,118,37,32,'#d2a99d',6)+R(392,118,29,30,'#b5a8c9',6);
+   x=318;y=60;w=108;hh=156;
+   fg+=E(345,219,77,7,'#3b303e66')+R(292,199,106,9,'#a98473',4)+L('M302 208V225M388 208V225','#664d4e',4)+R(321,190,24,9,'#efe0ce',2)+C(351,195,6,'#d8b89b')+R(363,188,10,12,'#f1dfc6',2);
+ }else if(stage){
+   bg=R(0,0,640,240,gr('wall'))+P('M0 0H640V21H0Z','#211c35')+L('M0 22H640M0 32H640','#9182b6',2)+R(92,43,456,107,'#27273f',7)+R(104,52,432,90,'#49415e',4);
+   for(let i=0;i<10;i++)bg+=R(113+i*42,57,28,80,i%2?'#705780':'#4e507b',3);
+   bg+=P('M36 24L0 192H224ZM600 24L416 192H640Z','#bb92d42d')+P('M210 24L154 192H350ZM430 24L290 192H486Z','#ebc7a320')+E(320,201,241,35,'#65516c')+E(320,197,218,29,'#9680a2')+E(320,195,198,25,'#514765')+speaker(35,129)+speaker(572,129)+T(320-(mode==='award'?36:31),81,mode==='award'?'AWARDS':mode==='audition'?'AUDITION':'LIVE STAGE',10,'#f2d2ac');
+   for(let i=0;i<12;i++)bg+=C(25+i*53,19,5,i%2?'#e3b8d9':'#f2d3a1');
+   if(mode==='stage'||mode==='award')for(let i=0;i<19;i++)fg+=E(10+i*34,237+(i%3)*3,19,20,'#211c35')+C(10+i*34,220+i%3*3,9,'#2d253c')+L('M'+(14+i*34)+' 218l3 -12',i%2?'#f2b9d5':'#c5b5fa',2);
+   x=320;y=37;w=118;hh=170;
+ }else if(practice){
+   bg+=R(90,22,460,116,'#b4a5ae',3)+R(97,29,446,102,'#788495')+P('M105 35H225L145 130H103ZM310 29H386L310 131H234Z','#b9c4ce24')+L('M208 29V131M320 29V131M432 29V131','#c4c9d0',2)+L('M82 142H558','#d0b393',5)+L('M110 142V156M530 142V156','#6b5869',3)+speaker(35,114)+plant(588,174);
+   if(mode==='fitness'){bg+=R(100,166,90,8,'#424053',3)+L('M110 174V199M180 174V199','#403d4d',4)+L('M460 118V190M537 118V190M460 150H537','#494351',5);for(let i=0;i<4;i++)bg+=C(464+i*23,151,8+i%2*3,'#403f55');}
+   else bg+=R(22,41,50,17,'#3c3a50',3)+T(27,53,'STUDIO',7)+R(569,32,38,13,'#d3b6ad',2);
+   x=320;y=43;w=118;hh=170;
+ }else if(desk){
+   bg+=shelf(40,29)+win(428,22,145,103)+plant(591,176)+poster(143,25,'MUSIC')+R(253,103,94,65,'#635467',9)+R(263,112,74,47,'#8a7689',6);
+   bg+=R(369,57,109,65,'#302e43',4)+R(374,62,99,50,'#5a6178')+L('M380 86L392 74 401 91 416 69 430 88 444 77 467 83','#b3d8cd',1.6)+L('M423 122V136M408 136H438','#343249',3);
+   x=300;y=46;w=113;hh=164;
+   fg+=E(321,218,149,11,'#30283b55')+R(180,151,280,12,'#b78e79',3)+R(189,163,263,8,'#846678')+L('M198 171V221M445 171V221','#625061',6);
+   if(mode==='writing'){fg+=R(224,138,151,15,'#444155',3);for(let i=0;i<20;i++)fg+=R(228+i*7,141,6,10,'#ece2d9')+(i%3!==2?R(232+i*7,141,3,6,'#423c50'):'');}
+   else fg+=R(265,139,65,13,'#eee2d4')+L('M269 143H322M269 147H310','#ad9690');
+   fg+=R(405,140,16,12,'#d4b4a1',3)+C(422,146,4,'#d4b4a1');
+ }else if(studio){
+   for(let i=0;i<9;i++)bg+=R(20+i*69,20,47,112,'#303449',3)+Array.from({length:6},(_,j)=>L('M'+(25+i*69)+' '+(25+j*17)+'H'+(62+i*69),'#6c637b',1)).join('');
+   bg+=R(80,40,159,78,'#b69da4',3)+R(85,45,149,68,'#4b6177')+P('M89 50H144L104 111H89Z','#9fa8c63b')+R(111,95,94,13,'#343348',2)+speaker(474,100)+speaker(544,100)+R(260,20,120,17,'#2b283e',3)+T(279,32,'●  RECORDING',9,'#f0a6a5')+rug(320,209,101,17);
+   x=316;y=42;w=117;hh=170;bg+=L('M371 102V205M371 102L345 98','#9c94a5',3)+C(343,99,6,'#39394a')+E(371,206,16,4,'#343145');
+ }else if(beauty){
+   bg+=win(48,23,140,103)+plant(590,180)+R(403,25,127,113,'#c4a2ad',6)+R(414,35,105,93,'#8d839b',4)+P('M421 41H471L425 118H417Z','#d5cad03b')+R(389,142,155,10,'#b898a6',3)+L('M399 153V196M536 153V196','#72576d',5);
+   for(let i=0;i<6;i++)bg+=C(402,34+i*18,4,'#ffdcad')+C(531,34+i*18,4,'#ffdcad');
+   for(let i=0;i<6;i++)bg+=R(412+i*18,128-i%3*4,8,14+i%3*4,['#b17d99','#d6b4a5','#706782'][i%3],2);
+   bg+=R(80,142,100,13,'#a88b96',3)+R(90,155,80,39,'#7d697e',5);x=320;y=42;w=118;hh=170;
+ }else if(film){
+   bg+=R(146,29,352,119,'#8f7592',6)+R(160,41,324,98,'#b39aaf',4)+P('M160 41H484V139H160Z','#b3a2b914')+L('M146 29L130 164M498 29L513 164','#514457',5)+camera(86,111)+camera(550,104)+L('M36 187V67M604 187V67','#454053',4)+P('M10 45H62L73 79H0Z M578 45H630L640 79H567Z','#ead6c7')+P('M10 81L111 169H209L62 81ZM578 81L431 169H529L630 81Z','#f5e5c51a');
+   x=320;y=42;w=118;hh=170;
+ }else{bg+=win(57,25,150,100)+shelf(491,31)+plant(582,184)+rug(320,211,130,21);}
+ const actor=sdArt182(c,mode).replace(/^<svg[^>]*>/,'<svg x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+hh+'" viewBox="-75 -115 150 216" overflow="visible">');
+ const defs='<defs><linearGradient id="'+u+'wall" x2="0" y2="1"><stop stop-color="'+wall+'"/><stop offset="1" stop-color="#44384e"/></linearGradient><linearGradient id="'+u+'floor" x2="0" y2="1"><stop stop-color="'+floor+'"/><stop offset="1" stop-color="#4d3e50"/></linearGradient><linearGradient id="'+u+'sky" x2="0" y2="1"><stop stop-color="#676c9a"/><stop offset="1" stop-color="#d2a0b0"/></linearGradient></defs>';
+ return '<div class="sd-scene182 room185'+(compact?' roomcompact185':'')+'" role="img" aria-label="'+esc(label||m.label)+' · '+esc(c.name||'아티스트')+'"><svg class="room-art185" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+bg+actor+fg+'</svg><div class="room-caption185"><span>'+esc(label||m.label)+'</span><small>'+esc(c.name||'ARTIST')+'</small></div></div>';
+}
+sdScene182=room185;
 
 cloudBoot78();
 </script></body></html>
