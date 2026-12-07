@@ -1698,7 +1698,7 @@ const selectActivityEvent225=selectActivityEvent;
 selectActivityEvent=function(f,p,sales){
  if(![0,1,3,4,5,6].includes(f)||Math.random()>=.16)return;
  G.eventLast??={};
- if(G.eventLast[1]===undefined){let h=(G.history||[]).find(x=>/인터뷰 발언 논란\\s*\\//.test(x));let y=Number(h?.match(/^(\\d+)세/)?.[1]);if(Number.isFinite(y))G.eventLast[1]=y*2+1;}
+ if(G.eventLast[1]===undefined)G.eventLast[1]=-999;
  let eligible=[[0,1,3,4,6].includes(f),[0,1,3,4].includes(f),[0,1,6].includes(f),[0,5].includes(f)&&G.st[0]>=40,[0,1].includes(f)&&G.st[4]<80,false,false];
  let weights=[1,.25,1,1,1,0,1],pool=events.map((_,i)=>i).filter(i=>eligible[i]&&p-(G.eventLast[i]??-999)>=(i===1?8:4));
  if(!pool.length)return;let r=Math.random()*pool.reduce((n,i)=>n+weights[i],0);for(let i of pool){r-=weights[i];if(r<0){G.event=i;G.eventLast[i]=p;return;}}
