@@ -1770,7 +1770,7 @@ tvAdvance115=function(t){const hold=G?.term||0,agency=G?.agency,contract=G?.cont
 const completeTVBefore228=completeTV;
 completeTV=function(accept){const hold=G?.term||0,agency=G?.agency,contract=G?.contractAgency217,share=G?.dealShare,traineeAgency=G?.traineeAgency39,traineeHalves=G?.traineeHalves39;completeTVBefore228(accept);if(hold>0&&G){G.term=hold;G.agency=agency;G.contractAgency217=contract;G.dealShare=share;G.traineeAgency39=traineeAgency;G.traineeHalves39=traineeHalves;if(G.tvProject45){G.tvProject45.returnAgency228=agency;G.tvProject45.returnContract228=contract;G.tvProject45.returnTerm228=hold;G.tvProject45.returnShare228=share;}G.history.unshift(G.age+'세 · 기존 소속사 계약 유지 · 서바이벌 활동 기간만큼 계약 기간 자동 연장');}};
 const seasonCoreBefore228=seasonCore;
-seasonCore=function(){const active=tvProjectActive(),hold=active?(G.term||0):null,agency=active?G.agency:null,contract=active?G.contractAgency217:null,share=active?G.dealShare:null;seasonCoreBefore228();if(active&&G&&G.tvProject45){G.term=hold;G.agency=agency;G.contractAgency217=contract;G.dealShare=share;}};
+seasonCore=function(){const active=tvProjectActive(),hold=active?(G.term||0):null,agency=active?G.agency:null,contract=active?G.contractAgency217:null,share=active?G.dealShare:null;seasonCoreBefore228();if(active&&G){G.term=hold;G.agency=agency;G.contractAgency217=contract;G.dealShare=share;}};
 
 cloudBoot78();
 </script></body></html>
