@@ -14,6 +14,10 @@ const FAN77=[
 {title:'오래된 팬들의 응원 영상',body:'팬들이 데뷔 초부터의 활동을 모아 응원 영상을 제작했습니다. 최근 힘들어하는 당신에게 응원을 전하고 싶다고 합니다.',opts:['영상을 보고 진심 어린 감사 인사를 전한다','팬 커뮤니티에 짧은 응원 메시지를 남긴다','조용히 영상을 간직한다'],effects:[[0,1,4,0,0,-7],[0,0,2,0,0,-4],[0,0,0,0,0,-2]],platform:1},
 {title:'팬 콘텐츠의 무단 이용',body:'팬이 만든 그림을 홍보 계정이 허락 없이 사용했다는 지적이 나왔습니다. 팬과 운영진 사이에서 논란이 커지고 있습니다.',opts:['사용을 중단하고 당사자에게 사과한다','운영진에 권리 확인과 정정을 요청한다','별다른 조치 없이 지나간다'],effects:[[0,1,2,2,0,2],[0,0,1,1,0,1],[0,-3,-3,-2,0,2]],platform:2}
 ];
+/* 기존 밸런스 조정: FAN77 정의 직후에 적용해야 한다 */
+FAN77[0].effects[0][5]=-4;
+FAN77[3].effects[0][5]=-3;
+FAN77[3].effects[1][5]=-2;
 const FAN_NAMES77=['BUBBL','WEVERSE ON','STARGRAM','STAR TUBE'];
 function fanInit77(){G.fan77??={mode:1,subs:0,members:0,followers:0,views:0,earned:0,log:[],seen:{}};}
 function fanSet77(m){if(!G?.debut||![0,1,2,3].includes(m)||G.fanEvent77||shortBlocked29()||G.shortQueue?.length)return;fanInit77();G.fan77.mode=m;save();render();}

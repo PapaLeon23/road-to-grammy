@@ -161,7 +161,7 @@ const STORY114 = [
     "followB": "그 친구가 다른 보컬과 작업해 음원을 냈다는 소식을 듣고 묘한 자극을 받았습니다."
   },
   {
-    "id": "dream6",
+    "id": "dream7",
     "group": "dream",
     "label": "지망생",
     "title": "동네 라이브 카페 오픈마이크",
@@ -186,7 +186,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "dream7",
+    "id": "dream8",
     "group": "dream",
     "label": "지망생",
     "title": "가족과의 진로 이야기",
@@ -208,7 +208,7 @@ const STORY114 = [
     "followB": "미뤄 둔 대화가 결국 더 큰 걱정이 되어 돌아왔지만, 다시 마음을 다잡았습니다."
   },
   {
-    "id": "dream8",
+    "id": "dream12",
     "group": "dream",
     "label": "지망생",
     "title": "연습비 마련 고민",
@@ -239,7 +239,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "dream9",
+    "id": "dream11",
     "group": "dream",
     "label": "지망생",
     "title": "첫 팬의 손편지",
@@ -369,7 +369,7 @@ const STORY114 = [
     "followB": "무리하지 않은 덕분에 월말 평가에서 최상의 목 상태를 유지했습니다."
   },
   {
-    "id": "trainee4",
+    "id": "trainee6",
     "group": "trainee",
     "label": "연습생",
     "title": "연습실 예약 시간 다툼",
@@ -395,7 +395,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "trainee5",
+    "id": "trainee8",
     "group": "trainee",
     "label": "연습생",
     "title": "사내 작곡실 견학 vs 안무 보강",
@@ -423,7 +423,7 @@ const STORY114 = [
     "followB": "그때 다져 둔 안무 기본기가 데뷔 후 고난도 퍼포먼스를 소화하는 힘이 되었습니다."
   },
   {
-    "id": "trainee6",
+    "id": "trainee9",
     "group": "trainee",
     "label": "연습생",
     "title": "외국어 회화 수업",
@@ -445,7 +445,7 @@ const STORY114 = [
     "followB": "해외 팬들과 소통할 기회가 왔을 때 미리 배워 둘 걸 하는 아쉬움이 남았습니다."
   },
   {
-    "id": "trainee7",
+    "id": "trainee11",
     "group": "trainee",
     "label": "연습생",
     "title": "연습생 소개 영상 촬영",
@@ -473,7 +473,7 @@ const STORY114 = [
     ]
   },
   {
-    "id": "trainee8",
+    "id": "trainee14",
     "group": "trainee",
     "label": "연습생",
     "title": "선배의 연습복과 쪽지",
@@ -498,7 +498,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "trainee9",
+    "id": "trainee15",
     "group": "trainee",
     "label": "연습생",
     "title": "외부 유명 트레이너의 냉정한 평가",
@@ -520,7 +520,7 @@ const STORY114 = [
     "followB": "스스로의 페이스를 지킨 덕분에 흔들림 없이 다음 평가를 준비했습니다."
   },
   {
-    "id": "trainee10",
+    "id": "trainee18",
     "group": "trainee",
     "label": "연습생",
     "title": "동기의 타 소속사 이적",
@@ -546,7 +546,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "trainee11",
+    "id": "trainee19",
     "group": "trainee",
     "label": "연습생",
     "title": "대표의 예고 없는 연습실 방문",
@@ -709,7 +709,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "music5",
+    "id": "music12",
     "group": "music",
     "label": "음악",
     "title": "원테이크 라이브 클립 촬영",
@@ -735,7 +735,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "music6",
+    "id": "music8",
     "group": "music",
     "label": "음악",
     "title": "독설 평론가의 심층 인터뷰",
@@ -791,7 +791,7 @@ const STORY114 = [
     ]
   },
   {
-    "id": "music8",
+    "id": "music11",
     "group": "music",
     "label": "음악",
     "title": "후배의 데모 곡 피드백",
@@ -813,7 +813,7 @@ const STORY114 = [
     "followB": "그 후배가 다른 선배의 도움을 받아 데뷔했다는 소식을 듣고 묘한 기분이 들었습니다."
   },
   {
-    "id": "music9",
+    "id": "music16",
     "group": "music",
     "label": "음악",
     "title": "저작권 계약 및 정산 교육",
@@ -835,7 +835,7 @@ const STORY114 = [
     "followB": "정산서를 볼 때마다 세부 항목이 헷갈려 그때 배워 둘 걸 하는 생각이 들었습니다."
   },
   {
-    "id": "music10",
+    "id": "music17",
     "group": "music",
     "label": "음악",
     "title": "팬들의 옛날 곡 신청 쇄도",
@@ -860,7 +860,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "music11",
+    "id": "music18",
     "group": "music",
     "label": "음악",
     "title": "동료 가수의 연말 듀엣 제안",
@@ -910,7 +910,7 @@ const STORY114 = [
     ]
   },
   {
-    "id": "media1",
+    "id": "media2",
     "group": "media",
     "label": "방송·연기",
     "title": "예능 고정 게스트 사전 미팅",
@@ -932,7 +932,7 @@ const STORY114 = [
     "followB": "진중한 아티스트 이미지를 지킨 덕분에 음악 팬들의 신뢰가 두터워졌습니다."
   },
   {
-    "id": "media2",
+    "id": "media3",
     "group": "media",
     "label": "방송·연기",
     "title": "선배 배우의 1:1 대사 조언",
@@ -954,7 +954,7 @@ const STORY114 = [
     "followB": "선배의 호의를 놓친 건 아쉽지만, 체력을 회복해 다음 일정을 무사히 마쳤습니다."
   },
   {
-    "id": "media3",
+    "id": "media4",
     "group": "media",
     "label": "방송·연기",
     "title": "독립영화 즉흥 연기 워크숍",
@@ -979,7 +979,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "media4",
+    "id": "media5",
     "group": "media",
     "label": "방송·연기",
     "title": "애니메이션 더빙 체험",
@@ -1001,7 +1001,7 @@ const STORY114 = [
     "followB": "본업에 집중한 덕분에 음반 작업 완성도가 한결 높아졌습니다."
   },
   {
-    "id": "media5",
+    "id": "media6",
     "group": "media",
     "label": "방송·연기",
     "title": "웹 예능 기획 회의",
@@ -1029,7 +1029,7 @@ const STORY114 = [
     "followB": "고급스러운 비주얼 이미지를 지켜낸 덕분에 명품 브랜드의 관심을 받았습니다."
   },
   {
-    "id": "media6",
+    "id": "media8",
     "group": "media",
     "label": "방송·연기",
     "title": "시상식 MC 리허설",
@@ -1051,7 +1051,7 @@ const STORY114 = [
     "followB": "부담을 덜어낸 덕분에 본업 무대에서 훨씬 편안한 표정을 보여주었습니다."
   },
   {
-    "id": "media7",
+    "id": "media10",
     "group": "media",
     "label": "방송·연기",
     "title": "홍보팀 모의 인터뷰 훈련",
@@ -1073,7 +1073,7 @@ const STORY114 = [
     "followB": "잠시 숨을 고른 덕분에 일상 컨디션이 한결 가벼워졌습니다."
   },
   {
-    "id": "media8",
+    "id": "media11",
     "group": "media",
     "label": "방송·연기",
     "title": "뮤지컬 대본 리딩 초대",
@@ -1098,7 +1098,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "media9",
+    "id": "media14",
     "group": "media",
     "label": "방송·연기",
     "title": "다큐멘터리 심층 인터뷰",
@@ -1223,7 +1223,7 @@ const STORY114 = [
     "followB": "일정 여유를 지켜낸 덕분에 피로 누적을 막았습니다."
   },
   {
-    "id": "brand4",
+    "id": "brand5",
     "group": "brand",
     "label": "브랜드",
     "title": "신진 디자이너 패션쇼 초대",
@@ -1245,7 +1245,7 @@ const STORY114 = [
     "followB": "그날 패션쇼가 큰 화제가 되는 걸 보며 다음엔 꼭 참석하겠다고 다짐했습니다."
   },
   {
-    "id": "brand5",
+    "id": "brand6",
     "group": "brand",
     "label": "브랜드",
     "title": "광고 이미지 전략 점검",
@@ -1273,7 +1273,7 @@ const STORY114 = [
     "followB": "고급스러운 이미지를 지켜낸 덕분에 글로벌 브랜드의 러브콜을 받았습니다."
   },
   {
-    "id": "brand6",
+    "id": "brand7",
     "group": "brand",
     "label": "브랜드",
     "title": "스포츠 브랜드 러닝 캠페인",
@@ -1295,7 +1295,7 @@ const STORY114 = [
     "followB": "체력을 아낀 덕분에 이어진 콘서트 연습을 무리 없이 소화했습니다."
   },
   {
-    "id": "brand7",
+    "id": "brand8",
     "group": "brand",
     "label": "브랜드",
     "title": "아동 지원 공익 캠페인",
@@ -1395,7 +1395,7 @@ const STORY114 = [
     "followB": "해외 팬들과 더 자주 소통하지 못한 점이 문득 아쉬움으로 남았습니다."
   },
   {
-    "id": "global3",
+    "id": "global4",
     "group": "global",
     "label": "해외",
     "title": "해외 안무가 내한 워크숍",
@@ -1420,7 +1420,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "global4",
+    "id": "global6",
     "group": "global",
     "label": "해외",
     "title": "해외 라디오 즉석 라이브 코너",
@@ -1442,7 +1442,7 @@ const STORY114 = [
     "followB": "목을 아낀 덕분에 이어진 공식 무대에서 완벽한 가창력을 뽐냈습니다."
   },
   {
-    "id": "global5",
+    "id": "global9",
     "group": "global",
     "label": "해외",
     "title": "국제 음악 워크숍 합숙",
@@ -1473,7 +1473,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "global6",
+    "id": "global8",
     "group": "global",
     "label": "해외",
     "title": "해외 가사 번역 감수",
@@ -1495,7 +1495,7 @@ const STORY114 = [
     "followB": "번역된 가사가 다소 직역이라 아쉬웠지만, 덕분에 체력을 아꼈습니다."
   },
   {
-    "id": "global7",
+    "id": "global12",
     "group": "global",
     "label": "해외",
     "title": "해외 공연 기획자 미팅",
@@ -1523,7 +1523,7 @@ const STORY114 = [
     "followB": "강렬한 첫인상 덕분에 해외 페스티벌 초청이 잇따랐습니다."
   },
   {
-    "id": "global8",
+    "id": "global13",
     "group": "global",
     "label": "해외",
     "title": "해외 합작 배우와의 교류",
@@ -1545,7 +1545,7 @@ const STORY114 = [
     "followB": "여유를 지킨 덕분에 국내 스케줄을 안정적으로 소화했습니다."
   },
   {
-    "id": "global9",
+    "id": "global14",
     "group": "global",
     "label": "해외",
     "title": "월드 뮤직 합동 즉흥 세션",
@@ -1646,7 +1646,7 @@ const STORY114 = [
     "followB": "편안히 쉰 덕분에 다음 날 연습 효율이 크게 올랐습니다."
   },
   {
-    "id": "people3",
+    "id": "people4",
     "group": "people",
     "label": "인간관계",
     "title": "라이벌의 합동 연습 제안",
@@ -1672,7 +1672,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "people4",
+    "id": "people5",
     "group": "people",
     "label": "인간관계",
     "title": "가족과의 오랜만의 저녁 약속",
@@ -1694,7 +1694,7 @@ const STORY114 = [
     "followB": "바쁜 와중에도 가족을 챙기지 못한 게 걸려 나중에 더 큰 선물을 준비했습니다."
   },
   {
-    "id": "people5",
+    "id": "people6",
     "group": "people",
     "label": "인간관계",
     "title": "절친의 결혼식 축가 부탁",
@@ -1716,7 +1716,7 @@ const STORY114 = [
     "followB": "일정을 무리하게 쪼개지 않은 덕분에 컨디션을 지켰습니다."
   },
   {
-    "id": "people6",
+    "id": "people8",
     "group": "people",
     "label": "인간관계",
     "title": "동료와의 사소한 오해",
@@ -1742,7 +1742,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "people7",
+    "id": "people9",
     "group": "people",
     "label": "인간관계",
     "title": "업계 관계자 저녁 모임",
@@ -1770,7 +1770,7 @@ const STORY114 = [
     ]
   },
   {
-    "id": "people8",
+    "id": "people12",
     "group": "people",
     "label": "인간관계",
     "title": "멘토가 건넨 음악 이론서",
@@ -1792,7 +1792,7 @@ const STORY114 = [
     "followB": "자유로운 직관에 의존해 작업하다 보니 가끔 이론적 한계를 느꼈습니다."
   },
   {
-    "id": "people9",
+    "id": "people13",
     "group": "people",
     "label": "인간관계",
     "title": "라이벌의 진심 어린 축하",
@@ -1867,7 +1867,7 @@ const STORY114 = [
     "followB": "대중 친화적인 기획 덕분에 폭넓은 연령층의 팬들이 유입되었습니다."
   },
   {
-    "id": "agency2",
+    "id": "agency3",
     "group": "agency",
     "label": "소속사",
     "title": "회사 대표 아티스트 선배의 추천",
@@ -1895,7 +1895,7 @@ const STORY114 = [
     ]
   },
   {
-    "id": "agency3",
+    "id": "agency4",
     "group": "agency",
     "label": "소속사",
     "title": "신인 프로젝트에 밀린 지원",
@@ -1920,7 +1920,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "agency4",
+    "id": "agency6",
     "group": "agency",
     "label": "소속사",
     "title": "제작비 삭감 통보",
@@ -1967,7 +1967,7 @@ const STORY114 = [
     "followB": "컨디션을 아낀 덕분에 방송 스케줄을 밝은 에너지로 소화했습니다."
   },
   {
-    "id": "agency6",
+    "id": "agency8",
     "group": "agency",
     "label": "소속사",
     "title": "제작팀과의 방향성 충돌",
@@ -1993,7 +1993,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "agency7",
+    "id": "agency9",
     "group": "agency",
     "label": "소속사",
     "title": "히트곡 제작 사례 공유회",
@@ -2015,7 +2015,7 @@ const STORY114 = [
     "followB": "남의 공식에 얽매이지 않은 덕분에 독창적인 색깔을 유지했습니다."
   },
   {
-    "id": "agency8",
+    "id": "agency11",
     "group": "agency",
     "label": "소속사",
     "title": "해외사업팀 전략 미팅",
@@ -2037,7 +2037,7 @@ const STORY114 = [
     "followB": "국내 기반을 탄탄히 다진 덕분에 흔들리지 않는 코어 팬덤을 구축했습니다."
   },
   {
-    "id": "agency9",
+    "id": "agency14",
     "group": "agency",
     "label": "소속사",
     "title": "재계약 사전 면담",
@@ -2127,7 +2127,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "risk2",
+    "id": "risk3",
     "group": "risk",
     "label": "위기·회복",
     "title": "끝없는 악성 댓글",
@@ -2158,7 +2158,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "risk3",
+    "id": "risk4",
     "group": "risk",
     "label": "위기·회복",
     "title": "깊어진 창작 슬럼프",
@@ -2189,7 +2189,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "risk4",
+    "id": "risk5",
     "group": "risk",
     "label": "위기·회복",
     "title": "무대 직전의 공포감",
@@ -2214,7 +2214,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "risk5",
+    "id": "risk2",
     "group": "risk",
     "label": "위기·회복",
     "title": "극심한 수면 부족",
@@ -2239,7 +2239,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "risk6",
+    "id": "risk10",
     "group": "risk",
     "label": "위기·회복",
     "title": "동료와의 비교와 조급함",
@@ -2264,7 +2264,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "risk7",
+    "id": "risk12",
     "group": "risk",
     "label": "위기·회복",
     "title": "활동 공백기의 불안",
@@ -2361,7 +2361,7 @@ const STORY114 = [
     "followB": "자산이 늘어날수록 그때 강의를 들어 둘 걸 하는 생각이 들었습니다."
   },
   {
-    "id": "life3",
+    "id": "life4",
     "group": "life",
     "label": "인생",
     "title": "바다로 떠나는 이틀간의 여행",
@@ -2386,7 +2386,7 @@ const STORY114 = [
     }
   },
   {
-    "id": "life4",
+    "id": "life9",
     "group": "life",
     "label": "인생",
     "title": "10년 뒤, 어떤 아티스트로 남을까",

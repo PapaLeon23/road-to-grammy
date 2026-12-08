@@ -38,6 +38,14 @@ function storyInit220() {
   }
 }
 
+/* v1.23.1 이하 세이브에 남아 있던 대기 이벤트(구 형식)를 새 데이터로 교체한다. 데이터에 없으면 대기를 취소한다. */
+function storyPendingNormalize220() {
+  const x = G?.storyPending114;
+  if (!x || Array.isArray(x.outcomesA)) return;
+  const fresh = STORY114.find(y => y.id === x.id);
+  G.storyPending114 = fresh ? { ...fresh, ...(x.follow ? { follow: true, seed220: x.seed220 } : {}) } : null;
+}
+
 function storyEligible220(x) {
   if (G.storySeen114[x.id] != null) return false;
   switch (x.group) {
@@ -74,6 +82,7 @@ function selectStory114() {
 }
 
 function storyPanel114() {
+  storyPendingNormalize220();
   const x = G.storyPending114;
   if (!x) return '';
   if (x.follow) {
@@ -139,6 +148,7 @@ function plantSeed220(x, choice, outcome) {
 }
 
 function resolveStoryBefore131(i) {
+  storyPendingNormalize220();
   const x = G.storyPending114;
   if (!x) return;
   G.storyPending114 = null;
