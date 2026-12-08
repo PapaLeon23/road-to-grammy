@@ -44,14 +44,25 @@ function planDesc34(i){if(groupActive219()&&[0,1].includes(i))return planDesc34B
 function planDesc34Base219(i){let t=training34.find(x=>x[0]===i);if(t)return t[2].map(k=>labels[k]).join(' · ')+' 집중 성장 · 종합 수업 대비 해당 분야 성장 강화';return ({0:'음반 제작 · 판매량 · 차트 · 수상 도전',1:'공연 수익 · 팬덤 확대 · 체력 부담',2:'전체 능력치의 균형 성장',3:'연기력 · 출연 수익 · 인지도',4:'예능감 · 출연 수익 · 인지도',5:'작곡 · 음악성 · 프로듀싱 수익',6:'팬덤 충성도 강화',7:G.debut?'건강 회복 +'+rest71()[0]+' · 스트레스 -'+rest71()[1]:'가벼운 연습 · 성장 효율 75% · 건강 +10 · 스트레스 -12 (기본)',9:'데뷔조 선발 평가에 도전',10:'무대 경험 · 보컬 · 댄스',11:'스타성 · 예능감 · 노출 기회',12:'생활비 확보 · 성장 효율 65% · 건강 추가 -5 · 스트레스 추가 +6'})[i]||'';}
 /* 데뷔 후 부채: 현금이 마이너스면 빚으로 보고, 이자를 붙이며 이후 수입이 먼저 빚을 갚는다.
    빚이 한도를 넘거나 오래 이어지면 파산. 파산하면 true를 돌려준다. */
+/* 계약이 끝나거나 다른 소속사로 옮기면 남은 선지급금을 개인 빚(마이너스 현금)으로 넘긴다. 넘겼으면 true */
+function advanceSync225(){
+ if(!G||!(G.advance225>0))return false;
+ if(G.term&&!G.ownAgency&&G.advanceAg225===G.agency)return false;
+ const n=G.advance225;G.advance225=0;G.cash-=n;
+ G.history?.unshift(`${G.age}세 ${quarterLabel111(G.half)} · 계약 종료 · 미정산 선지급금 ${fmt(n)}이 개인 빚으로 넘어왔습니다 (이후 수입에서 먼저 상환 · 분기 이자 ${Math.round(COST225.debtRate*100)}%)`);
+ return true;
+}
 function debtSettle225(notes,age,before,income){
- /* 소속사 계약 중: 부족한 생활비는 소속사가 먼저 내고(선지급), 이후 정산에서 수입의 70%까지 차감한다. 이자·파산 없음 */
- if(G.term&&!G.ownAgency){
-  if(G.cash<0){const n=-G.cash;G.advance225=(G.advance225||0)+n;G.cash=0;notes.push('소속사 생활비 선지급 '+fmt(n)+' · 누적 '+fmt(G.advance225)+' · 이후 정산에서 차감');}
+ /* 소속사 계약 중: 부족한 생활비는 소속사가 먼저 내고(선지급), 이후 정산에서 수입의 70%까지 차감한다. 이자·파산 없음.
+    계약이 끝나거나 소속사가 바뀌면 남은 선지급금은 개인 빚으로 넘어간다. */
+ const underAgency=!!G.term&&!G.ownAgency;
+ if(advanceSync225())notes.push('이전 계약 미정산 선지급금 · 개인 빚으로 전환');
+ if(underAgency){
+  /* 소속사는 이번 분기에 생긴 부족분만 대신 낸다. 계약 전부터 있던 개인 빚은 그대로 개인 빚으로 남는다. */
+  if(G.cash<0){const n=Math.max(0,Math.min(-G.cash,before-G.cash));if(n){G.advance225=(G.advance225||0)+n;G.advanceAg225=G.agency;G.cash+=n;notes.push('소속사 생활비 선지급 '+fmt(n)+' · 누적 '+fmt(G.advance225)+' · 이후 정산에서 차감');}}
   else if(G.advance225>0){const pay=Math.min(G.advance225,G.cash,Math.max(0,Math.round(income*.7)));if(pay>0){G.cash-=pay;G.advance225-=pay;notes.push('소속사 선지급금 정산 차감 '+fmt(pay)+(G.advance225?' · 남은 선지급금 '+fmt(G.advance225):' · 선지급금 정산 완료'));}}
-  G.debtQuarters225=0;return false;
+  if(G.cash>=0){G.debtQuarters225=0;return false;}
  }
- if(G.advance225>0){notes.push('계약 종료 · 미정산 선지급금 '+fmt(G.advance225)+'은 소속사 손실로 처리');G.advance225=0;}
  if(G.cash>=0){if(G.debtQuarters225)notes.push('부채 상환 완료');G.debtQuarters225=0;return false;}
  G.debtQuarters225=(G.debtQuarters225||0)+1;
  const interest=G.debtQuarters225>1?Math.round(-G.cash*COST225.debtRate):0;G.cash-=interest;
@@ -1250,6 +1261,7 @@ function renderTVEvent150() {
 }
 /* 화면 그리기: 기본 화면을 그린 뒤 이벤트·팝업 오버레이를 정해진 순서로 얹는다. */
 function render() {
+  advanceSync225();
   let z = quarterFlow131,
     completed = !!(z && G === z.career && period() !== z.p);
   if (z && !flowValid131()) clearFlow131();
