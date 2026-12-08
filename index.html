@@ -1,8 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROAD TO GRAMMY · v1.24.1</title><link rel="stylesheet" href="./css/style.css"></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · <span id="appVersion">V1.24.1</span> · PIXEL EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROAD TO GRAMMY · v1.24.2</title><link rel="stylesheet" href="./css/style.css"></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · <span id="appVersion">V1.24.2</span> · PIXEL EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 /* 게임 버전: 화면 표시, 백업, 클라우드 저장이 모두 이 값을 쓴다 */
 /* 1년 빠르게 진행 중에는 분기 연출(타이머)을 건너뛴다 */
 let fastForward131=false;
-const APP_VERSION='1.24.1';
+const APP_VERSION='1.24.2';
 document.title='ROAD TO GRAMMY · v'+APP_VERSION;
 if(document.getElementById('appVersion'))document.getElementById('appVersion').textContent='V'+APP_VERSION;
 
@@ -573,14 +573,41 @@ function confirmEvent131(){if(G.popupResult?.title==='진행 중인 프로젝트
 
 
 /* V1.14 — Confirm planned activities before starting the quarter. */
-function projectRole133(f,i){if(f===3&&G.pendingActivity?.name==='드라마 주연')return {role133:'주연',score133:G.s[6]};
+/* v1.24.2 작품 급별 배역 진입 조건: 명성·출연 경력이 모자라면 배역을 한 단계씩 낮춘다.
+   top=최상위 배역(주연·메인 MC), mid=두 번째 배역(조연·고정 멤버), low=세 번째 배역(고정 패널). works=같은 분야 출연 편수, upper=조연·고정 멤버 이상 출연 편수, or=명성 대신 인정하는 출연 편수 */
+const ROLE_GATE225={
+ 3:{0:{top:{fame:40,works:2,upper:1},mid:{fame:15,or:1}},1:{top:{fame:40,works:2,upper:1},mid:{fame:15,or:1}},2:{top:{fame:40,works:2,upper:1},mid:{fame:15,or:1}},
+    3:{top:{fame:35,works:1},mid:{fame:10}},4:{top:{fame:45,works:2},mid:{fame:20,or:1}},6:{top:{fame:60,works:3},mid:{fame:35}}},
+ 4:{0:{top:{fame:50,works:2},mid:{fame:20,or:1},low:{fame:10,or:1}},1:{top:{fame:50,works:2},mid:{fame:20,or:1},low:{fame:10,or:1}},2:{top:{fame:50,works:2},mid:{fame:20,or:1},low:{fame:10,or:1}},
+    3:{top:{fame:50,works:2},mid:{fame:20,or:1},low:{fame:10,or:1}},4:{top:{fame:50,works:2},mid:{fame:20,or:1},low:{fame:10,or:1}},5:{top:{fame:55,works:2},mid:{fame:30},low:{fame:15}}}
+};
+const ROLE_RANK225={3:['주연','조연','단역'],4:['메인 MC','고정 멤버','고정 패널','게스트']};
+/* 분기·작품마다 고정되는 0~99 값 (화면을 다시 그려도 파격 발탁 여부가 바뀌지 않게 난수를 쓰지 않는다) */
+function roleRoll225(i){let s=(G.name||'')+'|'+period()+'|'+i,h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%100;}
+function roleGateText225(g){return '명성 '+g.fame+(g.works?' · 출연 '+g.works+'편':'')+(g.upper?' (조연 이상 '+g.upper+'편)':'')+(g.or?' 또는 출연 '+g.or+'편':'');}
+function projectRole133(f,i){
+ const base=projectRoleBase225(f,i);
+ if(f===3&&G.pendingActivity?.name==='드라마 주연')return base;
+ const gate=ROLE_GATE225[f]?.[i],rank=ROLE_RANK225[f];if(!gate||!rank)return base;
+ const works=(G.works75||[]).filter(w=>w.f===f),upper=works.filter(w=>w.role===rank[0]||w.role===rank[1]).length,fame=G.st[0];
+ const pass=(g,k)=>!g||(k==='top'?fame>=g.fame&&works.length>=(g.works||0)&&upper>=(g.upper||0):fame>=g.fame||(g.or!=null&&works.length>=g.or));
+ let idx=rank.indexOf(base.role133),note='';
+ if(idx===0&&!pass(gate.top,'top')){
+  if(f===3&&i<=3&&G.s[6]>=80&&roleRoll225(i)<5)return {...base,breakout225:true};
+  note=rank[0]+' 조건 '+roleGateText225(gate.top);idx=1;
+ }
+ if(idx===1&&!pass(gate.mid,'mid')){note=rank[1]+' 조건 '+roleGateText225(gate.mid);idx=2;}
+ if(idx===2&&rank.length>3&&!pass(gate.low,'low')){note=rank[2]+' 조건 '+roleGateText225(gate.low);idx=3;}
+ return idx===rank.indexOf(base.role133)?base:{...base,role133:rank[idx],gate225:note};
+}
+function projectRoleBase225(f,i){if(f===3&&G.pendingActivity?.name==='드라마 주연')return {role133:'주연',score133:G.s[6]};
  let skill=G.s[f===3?6:7],fame=G.st[0],rep=G.st[3],works=(G.works75||[]).filter(w=>w.f===f),experience=Math.min(12,works.length*2),fit=careerScores75()[f===3?'actor':'tv'],a=G.term?agencies[G.agency]:null;
  let score=Math.round(skill*.65+fame*.18+rep*.08+fit*.09+experience+(a?.broadcast||0)*.025);
  if(f===3){let difficulty=[0,0,0,7,6,-8,14,-10,-3][i]||0;let role=skill>=Math.max(50,70+difficulty)&&score>=60+difficulty?'주연':skill>=Math.max(35,49+difficulty)&&score>=41+difficulty?'조연':'단역';return {role133:role,score133:score};}
  let d=i===5?8:i===4?5:i===6?-7:0;return {role133:skill>=80+d&&score>=68+d?'메인 MC':skill>=65+d&&score>=53+d?'고정 멤버':skill>=48+d&&score>=39+d?'고정 패널':'게스트',score133:score};
 }
 function projectTitle133(f){return pick(f===3?['기억의 조각','푸른 계절','별이 내리는 밤','다시 만난 우리','시간의 문','낯선 하루','우리의 겨울']:['일요일의 여행','오늘도 웃음','스타들의 식탁','함께 걷는 길','우리들의 이야기'])+' '+((G.works75||[]).length+1);}
-function projectPanel133(){let f=G.projectDraft75.f;return '<section class="panel event-dialog"><div class="tag">ACTIVITY PLANNING · '+(f===3?'CASTING':'BROADCAST')+'</div><h2>'+(f===3?'작품 및 배역 선택':'방송 프로그램 선택')+'</h2><p>이번 분기 활동 시작 전 출연 계획을 확정합니다. '+(f===3?'연기력 ':'예능감 ')+G.s[f===3?6:7]+' · 명성 '+G.st[0]+' · 업계 평판 '+G.st[3]+'</p><div class="project-list133">'+projectOptions75(f).map(({i,x})=>{let z=projectRole133(f,i);return '<button class="full project-option133" onclick="chooseProject75('+i+')"><span><b>'+esc(x[0]+' · '+x[1])+'</b><small>'+projectDuration118(f,i)+'</small></span><strong class="gold">'+z.role133+'</strong></button>';}).join('')+'</div><p class="muted">배역은 역량, 명성, 출연 경험과 작품 난이도에 따라 자동 배정됩니다. 출연료와 활동 부담도 배역에 따라 달라집니다.</p><button class="full" onclick="G.projectDraft75=null;clearFlow131();save();render()">취소 · 활동 계획으로 돌아가기</button></section>';}
+function projectPanel133(){let f=G.projectDraft75.f;return '<section class="panel event-dialog"><div class="tag">ACTIVITY PLANNING · '+(f===3?'CASTING':'BROADCAST')+'</div><h2>'+(f===3?'작품 및 배역 선택':'방송 프로그램 선택')+'</h2><p>이번 분기 활동 시작 전 출연 계획을 확정합니다. '+(f===3?'연기력 ':'예능감 ')+G.s[f===3?6:7]+' · 명성 '+G.st[0]+' · 업계 평판 '+G.st[3]+'</p><div class="project-list133">'+projectOptions75(f).map(({i,x})=>{let z=projectRole133(f,i);return '<button class="full project-option133" onclick="chooseProject75('+i+')"><span><b>'+esc(x[0]+' · '+x[1])+'</b><small>'+projectDuration118(f,i)+(z.gate225?' · '+esc(z.gate225):'')+'</small></span><strong class="gold">'+z.role133+(z.breakout225?' · 파격 발탁':'')+'</strong></button>';}).join('')+'</div><p class="muted">배역은 역량, 명성, 출연 경험과 작품 급에 따라 자동 배정됩니다. 지상파·OTT·상업 영화의 주연과 지상파 예능 메인 MC 같은 큰 배역은 명성과 출연 경력이 쌓여야 맡을 수 있습니다. 출연료와 활동 부담도 배역에 따라 달라집니다.</p><button class="full" onclick="G.projectDraft75=null;clearFlow131();save();render()">취소 · 활동 계획으로 돌아가기</button></section>';}
 function planningNeeded133(){if(!G?.debut||hospital48()||tvProjectActive()||G.follow115||G.replacement111?.p===period()||G.long113?.f===G.focus)return false;let p=period();return G.focus===0?G.albumConfirmed41!==p:[3,4].includes(G.focus)?!(G.project75?.p===p&&G.project75.f===G.focus&&G.project75.role133):G.focus===1?G.tourConfirmed133!==p:G.focus===5?G.composePlan134?.p!==p:false;}
 function openPlan133(force=false){if(!G?.debut||hospital48()||tvProjectActive()||G.long113?.f===G.focus)return false;if(!force&&!planningNeeded133())return false;let f=G.focus;if(f===0)G.albumDraft41=G.albumCarry111?{...G.albumCarry111}:{...G.plan,budget:0,title:suggestAlbum42(G.plan.genre)};else if([3,4].includes(f))G.projectDraft75={f};else if(f===1)G.tourDraft133={region:G.plan?.region??0,budget:G.cash>=(G.tour71||0)?G.tour71||0:0};else if(f===5)G.composeDraft134=true;else return false;clearFlow131();save();render();return true;}
 function selectFocus133(f){if(!G||(lockedActivity135()!=null&&f!==lockedActivity135())||!available().some(x=>x[1]===f))return;clearFlow131();G.focus=f;save();render();}
