@@ -1664,10 +1664,10 @@ function paintFx218(fx, canvas, frame) {
   }
 }
 
-/* 지친 표정 스프라이트 조건: 건강 25 이하, 스트레스 80 이상, 부상 직후(같은·다음 분기). 입원 장면은 항상 지친 표정. */
+/* 지친 표정 스프라이트 조건: 건강 25 이하, 스트레스 85 이상, 부상 직후(같은·다음 분기). 입원 장면은 항상 지친 표정. */
 function tired218(c) {
   const st = c?.st || [];
-  if ((st[4] ?? 100) <= 25 || (st[5] ?? 0) >= 80) return true;
+  if ((st[4] ?? 100) <= 25 || (st[5] ?? 0) >= 85) return true;
   const hurt = c?.injury218, now = Number.isInteger(c?.age) ? c.age * 2 + (c.half || 0) : null;
   return Number.isInteger(hurt) && now != null && now - hurt >= 0 && now - hurt <= 1;
 }
