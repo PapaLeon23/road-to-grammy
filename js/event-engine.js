@@ -100,12 +100,62 @@ function storyPastText220(x, s) {
   return { when, result };
 }
 
+/* v1.24.4 나비효과 후속 상황: 예전 선택(A=수락, B=거절)에 맞는 상황·선택지·결과를 돌려준다. {when}은 당시 나이로 바꾼다. */
+function storyFollowData225(x, s) {
+  const d = typeof STORY_FOLLOW225 !== 'undefined' ? STORY_FOLLOW225[x.id] : null;
+  const fu = d && d[s.choice === 'reject' ? 'B' : 'A'];
+  if (!fu) return null;
+  const legacy = s.plantedAt == null || (s.dueAt != null && s.dueAt < s.plantedAt);
+  const when = legacy ? '예전에' : Math.floor(s.plantedAt / 2) + '세에';
+  return { ...fu, text: fu.text.replace('{when}', when) };
+}
+
+const FOLLOW_SKILL225 = { vocal: 0, dance: 1, visual: 2, star: 3, compose: 4, music: 5, acting: 6, variety: 7, business: 8, mental: 9, stamina: 10 };
+const FOLLOW_STAT225 = { fame: 0, like: 1, loyalty: 2, rep: 3, health: 4, stress: 5 };
+/* 결과 효과 적용. 능력치·상태는 결과 팝업의 변화 목록에 나오고, 팬·현금·소속사 신뢰는 문구로 덧붙인다. */
+function applyFollowFx225(fx) {
+  const extra = [];
+  for (const [k, n] of Object.entries(fx || {})) {
+    if (k in FOLLOW_SKILL225) {
+      const i = FOLLOW_SKILL225[k];
+      G.s[i] = n > 0 ? grow(i, n, n) : clamp(G.s[i] + n);
+    } else if (k in FOLLOW_STAT225) {
+      if ((k === 'fame' || k === 'loyalty') && !G.debut) continue;
+      const i = FOLLOW_STAT225[k];
+      G.st[i] = clamp(G.st[i] + n);
+    } else if (k === 'fans') {
+      if (!G.debut) continue;
+      const d = Math.round(Math.max((G.fans || 0) * n / 100, n * 50));
+      G.fans = Math.max(0, (G.fans || 0) + d);
+      extra.push('팬 ' + (d >= 0 ? '+' : '') + d.toLocaleString() + '명');
+    } else if (k === 'cash') {
+      G.cash += n;
+      extra.push('현금 ' + (n >= 0 ? '+' : '−') + fmt(Math.abs(n)));
+    } else if (k === 'trust') {
+      if (!G.term || G.ownAgency) continue;
+      G.agencyTrust75 = clamp((G.agencyTrust75 ?? 65) + n);
+      extra.push('소속사 신뢰 ' + (n >= 0 ? '+' : '') + n);
+    }
+  }
+  return extra.length ? ' (' + extra.join(' · ') + ')' : '';
+}
+
 function storyPanel114() {
   storyPendingNormalize220();
   const x = G.storyPending114;
   if (!x) return '';
   if (x.follow) {
     const s = x.seed220 || {};
+    const fu = storyFollowData225(x, s);
+    if (fu) {
+      return '<section class="panel event-dialog">' +
+        '<div class="tag">BUTTERFLY EFFECT · ' + esc(x.label) + '</div>' +
+        '<h2>지난 선택의 여파 · ' + esc(x.title) + '</h2>' +
+        '<p>' + esc(fu.text) + '</p>' +
+        '<button class="primary full" onclick="resolveStory114(0)">' + esc(fu.yes) + '</button>' +
+        '<button class="full" onclick="resolveStory114(1)">' + esc(fu.no) + '</button>' +
+      '</section>';
+    }
     const wasAccept = s.choice !== 'reject';
     const past = storyPastText220(x, s);
     return '<section class="panel event-dialog">' +
@@ -186,7 +236,18 @@ function resolveStoryBefore131(i) {
     const realSeed = G.eventSeeds220.find(s => s.id === x.id && !s.done);
     if (realSeed) realSeed.done = true;
     title = '지난 선택의 여파 · ' + x.title;
-    if (i === 1) {
+    const fu = storyFollowData225(x, seed || {});
+    if (fu) {
+      let r;
+      if (i === 1) r = fu.skip;
+      else {
+        const inSlump = G.growth128?.phase === 'slump' || G.st[4] < 40 || G.st[5] > 75;
+        const strong = (G.debut && G.st[0] >= 50) || G.growth128?.phase === 'surge' || G.st[3] >= 65;
+        const goodProb = strong && !inSlump ? 0.72 : inSlump ? 0.32 : 0.55;
+        r = Math.random() < goodProb ? fu.good : fu.bad;
+      }
+      desc = r.msg + applyFollowFx225(r.fx);
+    } else if (i === 1) {
       G.st[5] = clamp(G.st[5] - 2);
       desc = '지나간 일에 연연하지 않고 담담히 현재 일정에 집중했습니다.';
     } else {
