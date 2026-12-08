@@ -81,6 +81,25 @@ function selectStory114() {
   return true;
 }
 
+/* 나비효과 패널용: 언제, 어떤 결과였는지 설명한다. 구버전에서 옮겨진 씨앗은 결과를 알 수 없다. */
+const STORY_TIER_NAME220 = ['실패·역풍', '엇갈림', '성공', '대성공'];
+function storyPastText220(x, s) {
+  const legacy = s.plantedAt == null || (s.dueAt != null && s.dueAt < s.plantedAt);
+  if (legacy) return { when: '예전 분기', result: '' };
+  const age = Math.floor(s.plantedAt / 2), half = s.plantedAt - age * 2;
+  const ago = Math.max(1, Math.round((period() - s.plantedAt) * 2));
+  const when = age + '세 ' + quarterLabel111(half) + ' (' + ago + '분기 전)';
+  let result = '';
+  const lines = s.choice === 'reject' ? (x.type === 'versus' ? x.outcomesB : null) : x.outcomesA;
+  if (s.choice === 'reject' && !Array.isArray(lines)) result = x.rejectMsg || '';
+  else {
+    const o = clamp(Number(s.outcome) || 0, 0, 3);
+    const line = Array.isArray(lines) ? lines[o] : '';
+    result = STORY_TIER_NAME220[o] + (line ? ' — ' + line : '');
+  }
+  return { when, result };
+}
+
 function storyPanel114() {
   storyPendingNormalize220();
   const x = G.storyPending114;
@@ -88,20 +107,24 @@ function storyPanel114() {
   if (x.follow) {
     const s = x.seed220 || {};
     const wasAccept = s.choice !== 'reject';
-    const sub = wasAccept
-      ? '과거에 받아들였던 선택이 시간이 흘러 다시 돌아왔습니다.'
-      : '과거에 거절하거나 다른 길을 택했던 일이 시간이 흘러 다시 영향을 미칩니다.';
+    const past = storyPastText220(x, s);
     return '<section class="panel event-dialog">' +
       '<div class="tag">BUTTERFLY EFFECT · ' + esc(x.label) + '</div>' +
-      '<h2>다시 돌아온 선택 · ' + esc(x.title) + '</h2>' +
-      '<p>' + esc(sub) + '</p>' +
+      '<h2>지난 선택의 여파 · ' + esc(x.title) + '</h2>' +
+      '<p class="muted">' + esc(past.when) + '에 있었던 일</p>' +
+      (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') +
+      '<p><b>당시 선택</b> · ' + esc(wasAccept ? x.accept : x.reject) + '</p>' +
+      (past.result ? '<p><b>당시 결과</b> · ' + esc(past.result) + '</p>' : '') +
+      '<p>그때의 선택이 지금 다시 영향을 주고 있습니다. ' +
+        (wasAccept ? '그 기회와 인연이 이어지며 새로운 평가를 받을 때입니다.' : '그때 가지 않은 길이 지금의 평가로 돌아오고 있습니다.') +
+        ' 어떻게 대응할지 고르세요.</p>' +
       '<button class="primary full" onclick="resolveStory114(0)">' +
-        '결과를 확인하고 대응한다' +
-        '<small class="story-hint220">현재 명성·컨디션·성장 흐름에 따라 호재 또는 자극으로 작용합니다</small>' +
+        '정면으로 대응한다' +
+        '<small class="story-hint220">명성·컨디션·성장 흐름이 좋으면 호재, 슬럼프·컨디션 난조면 부담으로 돌아옵니다</small>' +
       '</button>' +
       '<button class="full" onclick="resolveStory114(1)">' +
-        '담담히 넘기고 지금 일정에 집중한다' +
-        '<small class="story-hint220">큰 변동 없이 마음을 다잡습니다 (스트레스 소폭 완화)</small>' +
+        '지나간 일로 두고 지금 일정에 집중한다' +
+        '<small class="story-hint220">큰 변동 없음 · 스트레스 소폭 완화</small>' +
       '</button>' +
     '</section>';
   }
@@ -162,7 +185,7 @@ function resolveStoryBefore131(i) {
     const seed = x.seed220;
     const realSeed = G.eventSeeds220.find(s => s.id === x.id && !s.done);
     if (realSeed) realSeed.done = true;
-    title = '다시 돌아온 선택 · ' + x.title;
+    title = '지난 선택의 여파 · ' + x.title;
     if (i === 1) {
       G.st[5] = clamp(G.st[5] - 2);
       desc = '지나간 일에 연연하지 않고 담담히 현재 일정에 집중했습니다.';
