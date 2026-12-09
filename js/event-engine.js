@@ -46,8 +46,15 @@ function storyPendingNormalize220() {
   G.storyPending114 = fresh ? { ...fresh, ...(x.follow ? { follow: true, seed220: x.seed220 } : {}) } : null;
 }
 
+/* v1.26.3 시점이 맞아야 하는 이벤트: 재계약 이야기는 계약 만료 1년 이내, 다음 계약이 정해지지 않았을 때만 */
+const STORY_COND226 = {
+  agency14: () => !!G.term && G.term <= 1 && !G.ownAgency && !G.nextDeal
+};
+function storyTimingOk226(id) { const f = STORY_COND226[id]; return !f || f(); }
+
 function storyEligible220(x) {
   if (G.storySeen114[x.id] != null) return false;
+  if (!storyTimingOk226(x.id)) return false;
   switch (x.group) {
     case 'dream': return !G.debut && !G.term;
     case 'trainee': return !G.debut && !!G.term;
@@ -67,7 +74,7 @@ function selectStory114() {
   const validMap = new Map(STORY114.map(x => [x.id, x]));
   /* 만료되거나 삭제된 이벤트 씨앗 정리 */
   G.eventSeeds220 = G.eventSeeds220.filter(s => !s.done && validMap.has(s.id));
-  const due = G.eventSeeds220.find(s => s.dueAt <= p && (!s.debutOnly || G.debut));
+  const due = G.eventSeeds220.find(s => s.dueAt <= p && (!s.debutOnly || G.debut) && storyTimingOk226(s.id));
   if (due && Math.random() < 0.65) {
     const x = validMap.get(due.id);
     if (x) {
