@@ -64,11 +64,12 @@ function debtSettle225(notes,age,before,income){
   if(G.cash>=0){G.debtQuarters225=0;return false;}
  }
  if(G.cash>=0){if(G.debtQuarters225)notes.push('부채 상환 완료');G.debtQuarters225=0;return false;}
- G.debtQuarters225=(G.debtQuarters225||0)+1;
- const interest=G.debtQuarters225>1?Math.round(-G.cash*COST225.debtRate):0;G.cash-=interest;
- const left=COST225.debtQuarters-G.debtQuarters225;
- notes.push('부채 '+fmt(-G.cash)+(interest?' · 이자 '+fmt(interest):'')+' · 이후 수입에서 먼저 상환'+(left<=2&&left>=0?' · 파산 경고: '+(left+1)+'분기 안에 갚아야 합니다':''));
- if(G.cash>COST225.debtLimit&&G.debtQuarters225<=COST225.debtQuarters)return false;
+ /* v1.25.1 소속사 계약 중에는 상환 기한(8분기) 카운트를 멈추고 이자만 붙인다. 한도 초과 파산은 그대로 */
+ if(!underAgency)G.debtQuarters225=(G.debtQuarters225||0)+1;
+ const interest=underAgency||G.debtQuarters225>1?Math.round(-G.cash*COST225.debtRate):0;G.cash-=interest;
+ const left=COST225.debtQuarters-(G.debtQuarters225||0);
+ notes.push('부채 '+fmt(-G.cash)+(interest?' · 이자 '+fmt(interest):'')+' · 이후 수입에서 먼저 상환'+(underAgency?' · 소속사 계약 중 상환 기한 정지':left<=2&&left>=0?' · 파산 경고: '+(left+1)+'분기 안에 갚아야 합니다':''));
+ if(G.cash>COST225.debtLimit&&(underAgency||G.debtQuarters225<=COST225.debtQuarters))return false;
  G.history.unshift(`${age}세 ${quarterLabel111(G.half)} · 부채 ${fmt(-G.cash)} 상환 불가 · 파산으로 활동 종료`);
  G.end={job:'부채로 활동 종료',score:0,k:0,insolvent:true,debt225:-G.cash,age,half:G.half,finance:{gross:0,support:0,net:0,pay:0,living:0,lesson:0,before,after:G.cash,income}};
  G.event=null;G.casting=null;G.traineeEvent=null;G.popupResult=null;G.offers=[];G.ready=false;G.shortPrepared=null;G.shortChoices=[];G.shortQueue=[];G.shortResult=null;G.halfSummary=null;G.annualReport=null;tab='home';update();return true;
