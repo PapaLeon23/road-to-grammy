@@ -330,3 +330,5 @@ details.pl-step225{margin:0 0 8px;border:1px solid #33354a;border-radius:10px;ba
 .rival-act227:not([disabled]):hover{border-color:#e7c47e}.rival-act227[disabled]{opacity:.5;cursor:not-allowed}
 .rival-act227 b{font-size:13px;white-space:nowrap}.rival-act227 i{font-style:normal;font-size:11px;color:#e39aa8}.rival-act227 .chips226{justify-content:flex-end}
 @media(max-width:760px){.rival-grid227{grid-template-columns:1fr}}
+/* v1.27.8 라이벌 친밀도 이벤트 */
+.rival-ev-head228{display:flex;gap:14px;align-items:center;margin:6px 0 4px}.rival-ev-head228 img{width:72px;height:72px;border-radius:12px;object-fit:cover;object-position:top;border:1px solid #4a4860}.rival-ev-head228 h2{margin:0 0 2px}
