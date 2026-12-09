@@ -298,3 +298,23 @@ details.pl-step225{margin:0 0 8px;border:1px solid #33354a;border-radius:10px;ba
 .pl-one225 .pl-subhead225 td{text-align:left!important;color:#e7c47e!important;font-size:12px!important;padding-top:10px!important}.pl-one225 .pl-short225 td:first-child small{display:block;color:#8f8aa2;font-size:11px;margin-top:2px}
 .pl-one225 .pl-gap225 td:first-child small{display:block;color:#8f8aa2;font-size:11px;font-weight:400;margin-top:2px}
 .investment-values136{grid-template-columns:repeat(4,minmax(0,1fr))!important}.trade-after226{margin:6px 0 0;font-size:12px;color:#a9a3b8;line-height:1.6;min-height:0}.trade-after226 b{color:#fff}
+
+/* v1.27.3 라이벌 교류 */
+.rival-strip226{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:10px 0 14px}
+.rival-card226{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px;border:1px solid #33354a;border-radius:12px;background:#1a1c2b;color:inherit;cursor:pointer;text-align:center}
+.rival-card226.on{border-color:#e7c47e;box-shadow:0 0 0 1px #e7c47e55;background:#231f2a}
+.rival-card226 img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #3c3a4c}
+.rival-card226.on img{border-color:#e7c47e}
+.rival-card226 b{font-size:13px}.rival-card226 small{font-size:11px;color:#a9a3b8}.rival-card226 .bar{width:100%;height:4px}
+.rival-detail226{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;padding:14px;border:1px solid #33354a;border-radius:12px;background:#1a1c2b}
+.rival-big226{width:150px;height:150px;border-radius:14px;object-fit:cover;object-position:top;border:1px solid #4a4860}
+.rival-info226 h3{margin:0 0 8px}.rival-legend226{display:flex;gap:12px;font-size:11px;margin-bottom:4px}.rival-legend226 span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}.rival-legend226 .me:before{background:#e7c47e}.rival-legend226 .rv:before{background:#8a7cc4}
+.rival-cmp226{display:grid;grid-template-columns:42px 1fr 34px 1fr 34px;align-items:center;gap:6px;margin:4px 0;font-size:12px}.rival-cmp226 small{color:#a9a3b8}.rival-cmp226 b{text-align:right}
+.rival-cmpbar226{height:8px;border-radius:4px;background:#2a2c3d;overflow:hidden}.rival-cmpbar226 span{display:block;height:100%}.rival-cmpbar226 .me{background:#e7c47e}.rival-cmpbar226 .rv{background:#8a7cc4}
+.rival-rel226{margin-top:10px}
+.rival-acts226{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}
+.rival-act226{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:1px solid #3c3a4c;border-radius:10px;background:#202233;color:inherit;text-align:left;cursor:pointer}
+.rival-act226:not([disabled]):hover{border-color:#e7c47e}.rival-act226[disabled]{opacity:.55;cursor:not-allowed}
+.rival-act226 b{font-size:14px}.rival-act226 small{font-size:11px;color:#a9a3b8}.rival-act226 i{font-style:normal;font-size:11px;color:#e39aa8}
+.chips226{display:flex;flex-wrap:wrap;gap:4px}.chips226 em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;background:#2a2c3d}.chips226 .up{color:#8fe0b1}.chips226 .lo{color:#8fe0b1}.chips226 .mid{color:#e7c47e}.chips226 .hi{color:#e39aa8}
+@media(max-width:640px){.rival-detail226{grid-template-columns:1fr}.rival-big226{width:110px;height:110px}}
