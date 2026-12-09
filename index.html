@@ -410,10 +410,11 @@ function financePanel51(m){const p=plSummary225(m),tot=sum51(p.rows),w=v=>fmt(Ma
   total=(t,note,v,signed)=>`<tr class="pl-total ${v<0?'neg':'pos'}"><td>${t}${note?` <small>${note}</small>`:''}</td><td>${signed?sg(v):v<0?'−':''}${w(v)}</td></tr>`,
   group=(t,v,sign,cls,details)=>details?`<tbody class="pl-group225"><tr class="pl-head225 ${cls}" onclick="this.parentNode.classList.toggle('open')"><td><span class="pl-arrow225">▸</span>${t}</td><td>${sign}${w(v)}</td></tr>${details}</tbody>`:`<tbody>${row(t,v,cls,sign)}</tbody>`,
   detail=(t,v,cls='',sign='')=>`<tr class="pl-detail225 ${cls}"><td>${t}</td><td>${sign}${w(v)}</td></tr>`;
- const cats=Object.entries(tot).map(([k,v])=>detail(cats51[k]||k,v.gross)).join(''),
+ const shorts=(m.short||[]).map(x=>`<tr class="pl-detail225 pl-short225"><td>${esc(x.title)}<small>${esc(x.desc)}</small></td><td>${x.fee?fmt(x.fee):'<span class="muted">계약</span>'}</td></tr>`).join(''),
+  cats=Object.entries(tot).map(([k,v])=>detail(cats51[k]||k,v.gross)).join('')+(shorts?`<tr class="pl-detail225 pl-subhead225"><td colspan="2">이번 분기 추가 활동·특별 섭외 (위 매출에 포함)</td></tr>${shorts}`:''),
   costs=p.costs.map(([t,v])=>detail(t,v,v<0?'pl-plus':'pl-minus',v<0?'+':'−')).join(''),
   invs=(p.payout?detail('투자 현금 수익',p.payout,'pl-plus','+'):'')+(p.buy?detail('투자 자산 매수',p.buy,'pl-minus','−'):'')+(p.sell?detail('투자 자산 매도',p.sell,'pl-plus','+'):'');
- return `${m.short?.length?`<h3>추가 활동 및 특별 섭외</h3>${m.short.map(x=>`<div class="item"><b>${esc(x.title)}</b><p>${esc(x.desc)}</p>${x.fee?`<b class="gold">${fmt(x.fee)}</b>`:''}</div>`).join('')}`:''}<h3>분기 손익계산서</h3><p class="muted pl-hint225">▸ 표시가 있는 줄을 누르면 상세 내역이 펼쳐집니다.</p><table class="pl225 pl-one225">
+ return `<h3>분기 손익계산서</h3><p class="muted pl-hint225">▸ 표시가 있는 줄을 누르면 상세 내역이 펼쳐집니다.</p><table class="pl225 pl-one225">
  ${group('총 매출',p.gross,'','',cats)}
  <tbody>${deduct?row(m.freeAgent225?'외부 섭외 대행·실비':'소속사·그룹 정산'+(p.op?' (공연 운영비 포함)':''),deduct,'pl-minus','−'):''}${total('내 소득','총 매출 − 정산',p.net)}</tbody>
  ${group('총 비용',Math.max(0,p.cost),'−','pl-minus',costs)}
