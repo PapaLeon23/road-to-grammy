@@ -45,7 +45,7 @@ function completeTVBefore228(accept){let t=G.tv;if(!t?.final)return;if(!t.charge
 
 function tvAdvance115(t){const hold=G?.term||0,agency=G?.agency,contract=G?.contractAgency217,share=G?.dealShare;tvAdvanceBefore228(t);if(hold>0){G.term=hold;G.agency=agency;G.contractAgency217=contract;G.dealShare=share;}}
 
-function completeTV(accept){const hold=G?.term||0,agency=G?.agency,contract=G?.contractAgency217,share=G?.dealShare,traineeAgency=G?.traineeAgency39,traineeHalves=G?.traineeHalves39;completeTVBefore228(accept);if(hold>0&&G){G.term=hold;G.agency=agency;G.contractAgency217=contract;G.dealShare=share;G.traineeAgency39=traineeAgency;G.traineeHalves39=traineeHalves;if(G.tvProject45){G.tvProject45.returnAgency228=agency;G.tvProject45.returnContract228=contract;G.tvProject45.returnTerm228=hold;G.tvProject45.returnShare228=share;}G.history.unshift(G.age+'세 · 기존 소속사 계약 유지 · 서바이벌 활동 기간만큼 계약 기간 자동 연장');}}
+function completeTV(accept){const hold=G?.term||0,agency=G?.agency,contract=G?.contractAgency217,share=G?.dealShare,traineeAgency=G?.traineeAgency39,traineeHalves=G?.traineeHalves39;completeTVBefore228(accept);if(!(hold>0)&&G?.tvProject45&&!G.ownAgency&&G.tvProject45.start===period())G.tvProject45.freeJoin228=true;if(hold>0&&G){G.term=hold;G.agency=agency;G.contractAgency217=contract;G.dealShare=share;G.traineeAgency39=traineeAgency;G.traineeHalves39=traineeHalves;if(G.tvProject45){G.tvProject45.returnAgency228=agency;G.tvProject45.returnContract228=contract;G.tvProject45.returnTerm228=hold;G.tvProject45.returnShare228=share;}G.history.unshift(G.age+'세 · 기존 소속사 계약 유지 · 서바이벌 활동 기간만큼 계약 기간 자동 연장');}}
 
 function tvStatus(i){
  const st=tvStatusBefore150(i);

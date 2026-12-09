@@ -1,8 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROAD TO GRAMMY · v1.24.8</title><link rel="stylesheet" href="./css/style.css?v=1.24.8"></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · <span id="appVersion">V1.24.2</span> · PIXEL EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROAD TO GRAMMY · v1.24.9</title><link rel="stylesheet" href="./css/style.css?v=1.24.9"></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · <span id="appVersion">V1.24.2</span> · PIXEL EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 /* 게임 버전: 화면 표시, 백업, 클라우드 저장이 모두 이 값을 쓴다 */
 /* 1년 빠르게 진행 중에는 분기 연출(타이머)을 건너뛴다 */
 let fastForward131=false;
-const APP_VERSION='1.24.8';
+const APP_VERSION='1.24.9';
 document.title='ROAD TO GRAMMY · v'+APP_VERSION;
 if(document.getElementById('appVersion'))document.getElementById('appVersion').textContent='V'+APP_VERSION;
 
@@ -1303,6 +1303,7 @@ function renderTVEvent150() {
 }
 /* 화면 그리기: 기본 화면을 그린 뒤 이벤트·팝업 오버레이를 정해진 순서로 얹는다. */
 function render() {
+  projectFreeFixSave228();
   advanceSync225();
   let z = quarterFlow131,
     completed = !!(z && G === z.career && period() !== z.p);
@@ -1540,18 +1541,50 @@ function seasonResolveKeepingTVContract228() {
     hold = active ? (G.term || 0) : null,
     agency = active ? G.agency : null,
     contract = active ? G.contractAgency217 : null,
-    share = active ? G.dealShare : null;
+    share = active ? G.dealShare : null,
+    freeJoin = active && !!G.tvProject45?.freeJoin228;
   seasonResolve();
   if (active && G) {
     G.term = hold;
     G.agency = agency;
     G.contractAgency217 = contract;
     G.dealShare = share;
+    /* v1.24.9 무소속으로 합류했다면 프로젝트가 끝날 때 프로젝트 소속사와의 계약도 끝난다. 관심 있는 소속사가 있으면 제안이 온다. */
+    if (freeJoin && !tvProjectActive()) projectFreeEnd228();
   }
+}
+function projectFreeEnd228(notes = []) {
+  const prev = agencies[G.agency]?.n || G.contractAgency217 || '프로젝트 소속사';
+  G.agency = -1; G.term = 0; G.contractAgency217 = null; G.dealShare = null; G.nextDeal = null; G.advance225 = 0;
+  G.history.unshift(G.age + '세 · ' + prev + ' 프로젝트 계약 종료 · 무소속');
+  const msg = prev + '와(과)의 프로젝트 계약도 함께 끝나 무소속이 되었습니다.';
+  if (G.popupResult && /프로젝트 그룹 활동 종료/.test(G.popupResult.title)) G.popupResult.desc += ' ' + msg;
+  else G.popupResult = { title: '프로젝트 계약 종료', desc: msg, changes: [] };
+  G.marketPeriod = null;
+  openMarket(null, notes);
+  if (G.market?.offers?.length) G.popupResult.desc += ' 활동 결과를 보고 관심을 보인 소속사의 제안이 도착했습니다. 모두 거절하면 무소속으로 지냅니다.';
+  else G.market = null;
+}
+/* 이미 끝난 프로젝트의 계약이 그대로 남아 있는 저장 데이터를 한 번 바로잡는다. */
+function projectFreeFixSave228() {
+  if (!G || G.projectFreeFix228 || G.tvProject45 || G.end) return;
+  G.projectFreeFix228 = true;
+  if (!G.term || G.ownAgency) return;
+  const H = G.history || [], name = agencies[G.agency]?.n;
+  const endIdx = H.findIndex(h => /프로젝트 그룹 활동 종료/.test(h));
+  if (endIdx < 0 || !name) return;
+  const agencyDeal = h => agencies.some(x => h.includes(x.n + ' 계약 체결') || h.includes(x.n + ' 재계약') || h.includes('→ ' + x.n + ' 이적') || h.includes(x.n + ' 신규 영입') || h.includes(x.n + ' 연습생 계약 ·'));
+  if (H.slice(0, endIdx).some(agencyDeal)) return;
+  const joinIdx = H.findIndex((h, i) => i > endIdx && /프로젝트 그룹 합류/.test(h));
+  if (joinIdx < 0) return;
+  const around = H.slice(Math.max(endIdx + 1, joinIdx - 2), joinIdx + 1);
+  if (around.some(h => /기존 소속사 계약 유지/.test(h))) return;
+  if (!around.some(h => h.includes(name) && /(정식 데뷔|연습생 계약|정식 아티스트 계약) 체결/.test(h))) return;
+  projectFreeEnd228();
 }
 /* 분기 결과 정산 */
 function seasonCore() {
   seasonCoreFlow131();
 }
 
-</script><script src="./js/tv-audition.js?v=1.24.8"></script><script src="./js/short-ads.js?v=1.24.8"></script><script src="./js/wealth.js?v=1.24.8"></script><script src="./js/fandom.js?v=1.24.8"></script><script src="./js/scene-renderer.js?v=1.24.8"></script><script src="./js/events-data.js?v=1.24.8"></script><script src="./js/events-follow.js?v=1.24.8"></script><script src="./js/event-engine.js?v=1.24.8"></script><script src="./js/cloud.js?v=1.24.8"></script><script>cloudBoot78();</script></body></html>
+</script><script src="./js/tv-audition.js?v=1.24.9"></script><script src="./js/short-ads.js?v=1.24.9"></script><script src="./js/wealth.js?v=1.24.9"></script><script src="./js/fandom.js?v=1.24.9"></script><script src="./js/scene-renderer.js?v=1.24.9"></script><script src="./js/events-data.js?v=1.24.9"></script><script src="./js/events-follow.js?v=1.24.9"></script><script src="./js/event-engine.js?v=1.24.9"></script><script src="./js/cloud.js?v=1.24.9"></script><script>cloudBoot78();</script></body></html>
