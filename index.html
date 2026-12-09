@@ -1,8 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROAD TO GRAMMY · v1.27.3</title><link rel="stylesheet" href="./css/style.css?v=1.27.3"></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · <span id="appVersion">V1.24.2</span> · PIXEL EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROAD TO GRAMMY · v1.27.4</title><link rel="stylesheet" href="./css/style.css?v=1.27.4"></head><body><main><header><div><div class="tag">FROM TRAINEE TO LEGEND</div><h1>ROAD TO GRAMMY</h1><small>아이돌 인생 시뮬레이션 · <span id="appVersion">V1.24.2</span> · PIXEL EDITION</small></div><button id="retire57" onclick="openRetirement57()" title="현재 커리어를 종료하고 제2의 인생을 선택합니다">지금 은퇴하기</button></header><div class="save-tools73"><small id="saveStatus73" aria-live="polite">클라우드 연결 확인 중</small><button id="cloudSync78" hidden onclick="cloudRefresh78()">동기화</button><button id="cloudLogout78" hidden onclick="cloudLogout78()">로그아웃</button><button id="account80" hidden onclick="accountPanel80()">계정 연결</button></div><div id="app"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0"></script><script>
 /* 게임 버전: 화면 표시, 백업, 클라우드 저장이 모두 이 값을 쓴다 */
 /* 1년 빠르게 진행 중에는 분기 연출(타이머)을 건너뛴다 */
 let fastForward131=false;
-const APP_VERSION='1.27.3';
+const APP_VERSION='1.27.4';
 document.title='ROAD TO GRAMMY · v'+APP_VERSION;
 if(document.getElementById('appVersion'))document.getElementById('appVersion').textContent='V'+APP_VERSION;
 
@@ -396,10 +396,12 @@ function rest48(){return tvProjectActive()?groupFocus46()===7:G.debut?G.focus===
 function healthNotice48(){if(!G||G.end||G.age>=limit70()||hospital48())return '';let risk=risk48(),early=G.st[4]<=30||G.st[5]>=80;if(!risk&&!early)return '';let action=tvProjectActive()?'G.groupRest48=period()':G.debut?'G.focus=7':"G.life38='balance'";return `<div class="health-alert53 ${risk?'urgent53':''}" role="alert"><div class="health-alert-head53"><b>${risk?'⚠ 휴식 권고 · 컨디션 위험':'⚠ 컨디션 주의 · 휴식 고려'}</b><span>건강 ${G.st[4]} / 100 · 스트레스 ${G.st[5]} / 100</span></div><p>${risk?'현재 컨디션이 매우 좋지 않습니다. 충분한 휴식을 권장합니다.':'건강 또는 스트레스 수치가 악화되고 있습니다. 다음 활동 전 컨디션을 확인하세요.'}${efficiency49()<1?` 현재 추가 활동 효율 ${Math.round(efficiency49()*100)}%.`:''}</p>${rest48()?'<b>이번 분기 휴식 선택 완료</b>':`<button onclick="${action};tab='home';save();render()">${tvProjectActive()?'소속사에 휴식 요청':G.debut?'휴식 & 재충전 선택':'연습 & 휴식 밸런스 선택'} →</button>`}</div>`;}
 function renderMedical130(){if(!G||G.end||G.age>=limit70()||!hospital48()||document.querySelector('.event-overlay'))return;let d=document.createElement('div');d.className='event-overlay';d.innerHTML=`<section class="panel event-dialog" role="dialog" aria-modal="true"><div class="tag">MEDICAL HIATUS · ${G.age}세 ${quarterLabel111(G.half)}</div><h2>입원 및 치료</h2><p>컨디션이 심각하게 악화되어 이번 분기는 모든 활동을 중단하고 입원 및 치료에 전념합니다.</p><div class="notice minus">능력치·명성·팬덤 감소 · 활동 수익 없음 · 생활비 및 계약기간은 정상 경과</div><button class="primary full" onclick="advanceMedical130()">3개월 치료 진행하기 →</button></section>`;$('app').appendChild(d);};
 
-const cats51={album:'신규 음반·음원',concert:'공연',broadcast:'방송·드라마',ad:'광고·브랜드',catalog:'기존 음반·스트리밍',royalty:'저작권',fan:'팬덤·굿즈',other:'기타 활동',work:'아르바이트·용돈'};
+const cats51={album:'신규 음반·음원',concert:'공연',broadcast:'방송·드라마',ad:'광고·브랜드',catalog:'기존 음반·스트리밍',royalty:'저작권',fan:'굿즈·팬 이벤트',platform:'팬 플랫폼',other:'기타 활동',work:'아르바이트·용돈'};
 /* v1.27.0 팬덤·굿즈 수입 조정. 굿즈는 활동 연동이 강하고 플랫폼(구독·멤버십)은 약하다.
    원가·수수료는 미리 빼고 남은 금액만 매출로 잡는다. 1인 소속사는 플랫폼 수수료를 회사 운영비로 따로 낸다. */
-const FAN_COST227={md:.5,platform:.3};
+const FAN_COST227={md:.65,platform:.3};
+/* 팬 플랫폼 수수료: 구독자가 적으면 60%, 많을수록 줄어 50만 명 이상이면 30% (위버스 디지털 멤버십 배분 40~70% 참고) */
+function platformFee227(subs){const lo=1e4,hi=5e5;if(subs<=lo)return .6;if(subs>=hi)return .3;return +(.6-.3*Math.log(subs/lo)/Math.log(hi/lo)).toFixed(3);}
 function fanAct227(f){const active=[0,1,3,4,5,6,10,11].includes(f);return {md:[0,1,6].includes(f)?1.5:active?1:.4,platform:active?1:.7};}
 function add51(rows,cat,gross,net){if(gross||net)rows.push({cat,gross:Math.round(gross),net:Math.round(net)});}
 function focusCat51(f){return ({0:'album',1:'concert',3:'broadcast',4:'broadcast',5:'royalty',6:'fan'})[f]||'other';}
@@ -1610,4 +1612,4 @@ function seasonCore() {
   seasonCoreFlow131();
 }
 
-</script><script src="./js/tv-audition.js?v=1.27.3"></script><script src="./js/short-ads.js?v=1.27.3"></script><script src="./js/wealth.js?v=1.27.3"></script><script src="./js/fandom.js?v=1.27.3"></script><script src="./js/scene-renderer.js?v=1.27.3"></script><script src="./js/events-data.js?v=1.27.3"></script><script src="./js/events-follow.js?v=1.27.3"></script><script src="./js/event-engine.js?v=1.27.3"></script><script src="./js/buzz.js?v=1.27.3"></script><script src="./js/cloud.js?v=1.27.3"></script><script>cloudBoot78();</script></body></html>
+</script><script src="./js/tv-audition.js?v=1.27.4"></script><script src="./js/short-ads.js?v=1.27.4"></script><script src="./js/wealth.js?v=1.27.4"></script><script src="./js/fandom.js?v=1.27.4"></script><script src="./js/scene-renderer.js?v=1.27.4"></script><script src="./js/events-data.js?v=1.27.4"></script><script src="./js/events-follow.js?v=1.27.4"></script><script src="./js/event-engine.js?v=1.27.4"></script><script src="./js/buzz.js?v=1.27.4"></script><script src="./js/cloud.js?v=1.27.4"></script><script>cloudBoot78();</script></body></html>
